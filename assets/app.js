@@ -81,7 +81,7 @@ function go(){const pg=document.body.dataset.page;let id=pg=='index'?(location.h
 document.addEventListener('click',e=>{const t=e.target.closest('[data-nav],[data-join],[data-circ],[data-open],[data-act],[data-tab]');if(!t)return;const d=t.dataset;if(d.ov&&e.target!==t)return;
 if(d.join){const p=S.prayers.find(x=>x.id==d.join);if(!p)return;if(p.fb){const me=window.Auth?.user?.uid;if(!me||(p.oran||[]).includes(me))return;p.oran=[...(p.oran||[]),me];p.n=p.oran.length;render();window.PF?.join(p.id.slice(1),p.uid).then(r=>{if(r&&r.error){p.oran=p.oran.filter(x=>x!==me);p.n=p.oran.length;render();toast(r.error)}});return}if(!S.joined.has(p.id)){S.joined.add(p.id);p.n++;render()}return}
 if(d.circ){const c=S.circles.find(x=>x.id==d.circ);c.n++;S.myc=(S.myc||0)+1;render();return toast('Te uniste al círculo: '+c.name)}
-if(d.open){S.modal=d.open;S.tphoto=null;render();return}
+if(d.open){if(window.CP){CP.open(d.open);return}S.modal=d.open;S.tphoto=null;render();return}
 if(d.tab){S.tab=d.tab;render();return}
 if(d.act=='tphoto'){window.PF?.pickPhoto(data=>{S.tphoto=data;const m=document.getElementById('mph');if(m)m.innerHTML='<div class="relative inline-block"><img src="'+data+'" alt="" class="h-24 rounded-lg"><button type="button" data-act="tphoto-x" aria-label="Quitar foto" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-card border text-xs">✕</button></div>'});return}
 if(d.act=='tphoto-x'){S.tphoto=null;const m=document.getElementById('mph');if(m)m.innerHTML='';return}
@@ -98,4 +98,5 @@ S.modal=null;render();toast(k=='testimony'?'Testimonio publicado en Publicacione
 document.addEventListener('change',e=>{if(e.target.id=='mc')document.getElementById('mo')?.classList.toggle('hidden',e.target.value!='otros')});
 document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;document.getElementById('res').innerHTML=dirRes();lucide.createIcons()}});
 addEventListener('pf-update',()=>{syncWall();if(S.page!='dir'&&!S.modal&&!(S.page=='buscar'&&document.activeElement?.id=='qs'))render()});
+addEventListener('pf-circle',e=>{const c=e.detail||{};S.circles.unshift({id:Date.now(),name:c.name||'Nuevo rosario',cat:'rosario',desc:c.desc||'',time:c.time||'Por definir',n:1,city:c.city||''});if(S.page!='dir')render()});
 addEventListener('hashchange',go);go();

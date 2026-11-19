@@ -536,8 +536,8 @@
     const t = e.target.closest('[data-pf]'); if (!t) return;
     const k = t.dataset.pf, id = t.dataset.id;
     if (k === 'foto') pick('foto');
-    else if (k === 'nuevo-post') pick('post');
-    else if (k === 'nuevo-historia') pick('historia');
+    else if (k === 'nuevo-post') { if (window.CP) CP.open('post'); else pick('post'); }
+    else if (k === 'nuevo-historia') { if (window.CP) CP.open('historia'); else pick('historia'); }
     else if (k === 'ver') viewer(id);
     else if (k === 'borrar') { if (confirm('¿Quitar esto de la comunidad? Dejará de verse para todos y no se puede deshacer.')) borrar(id); }
     else if (k === 'refrescar') { PF.fLoaded = false; upd(); PF.loadCommunity(); }
