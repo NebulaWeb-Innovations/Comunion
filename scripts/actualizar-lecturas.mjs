@@ -1,10 +1,10 @@
-// Lee la primera lectura, el salmo y el evangelio del día en el Ordo Colombiano (Conferencia Episcopal de Colombia)
+// Lee la lectura del día y el evangelio del día en Vatican News (https://www.vaticannews.va/es/evangelio-de-hoy.html)
 // y los guarda en data/lecturas.json, que es lo que muestra la sección Evangelio.
 // Uso:  node scripts/actualizar-lecturas.mjs [--debug]
 import fs from 'node:fs/promises';
 import { parsearLecturas, validar, fechasEnTexto } from './parser.mjs';
 
-const URL_ORDO = 'https://web-ordo-colombiano.cec.org.co/lectura-dia';
+const URL_FUENTE = 'https://www.vaticannews.va/es/evangelio-de-hoy.html';
 const SALIDA = 'data/lecturas.json';
 const TZ = 'America/Bogota';
 const DEBUG = process.argv.includes('--debug');
@@ -20,10 +20,12 @@ async function leerPagina(browser) {
   const page = await ctx.newPage();
   const red = [];
   page.on('response', async r => {
-    try { const ct = r.headers()['content-type'] || ''; if (ct.includes('json')) red.push({ url: r.url(), estado: r.status(), muestra: (await r.text()).slice(0, 400) }); } catch { /* ignorar */ }
+    try { const ct = r.headers()['content-type'] || ''; if (ct.includes('json') || /evangelio|lectura|palabra/i.test(r.url())) red.push({ url: r.url(), estado: r.status(), tipo: ct, muestra: (await r.text()).slice(0, 400) }); } catch { /* ignorar */ }
   });
-  await page.goto(URL_ORDO, { waitUntil: 'networkidle', timeout: 60000 });
-  await page.waitForFunction(() => /evangelio/i.test(document.body.innerText), null, { timeout: 45000 }).catch(() => {});
+  await page.goto(URL_FUENTE, { waitUntil: 'networkidle', timeout: 60000 });
+  await page.getByText('I AGREE', { exact: true }).click({ timeout: 4000 }).catch(() => {});   // aviso de cookies
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)).catch(() => {});  // por si carga al bajar
+  await page.waitForFunction(() => /palabra del se[ñn]or/i.test(document.body.innerText), null, { timeout: 45000 }).catch(() => {});
   await page.waitForTimeout(2500);
   const simple = await page.evaluate(() => document.body.innerText);
   const profundo = await page.evaluate(() => {          // también entra a los "shadow DOM" de Ionic
@@ -39,10 +41,12 @@ async function leerPagina(browser) {
     };
     return rec(document.body);
   });
+  let frames = '';
+  for (const f of page.frames()) { if (f === page.mainFrame()) continue; try { frames += '\n' + await f.evaluate(() => (document.body && document.body.innerText) || ''); } catch { /* ignorar */ } }
   const html = await page.content();
   const png = await page.screenshot({ fullPage: true }).catch(() => null);
   await ctx.close();
-  return { simple, profundo, html, png, red };
+  return { simple, profundo, frames, html, png, red };
 }
 
 async function guardarDebug(p, motivo) {
@@ -50,6 +54,7 @@ async function guardarDebug(p, motivo) {
   await fs.writeFile('debug/motivo.txt', motivo + '\n');
   await fs.writeFile('debug/pagina-texto.txt', p.simple);
   await fs.writeFile('debug/pagina-texto-profundo.txt', p.profundo);
+  await fs.writeFile('debug/pagina-texto-frames.txt', p.frames || '');
   await fs.writeFile('debug/pagina.html', p.html);
   await fs.writeFile('debug/red.json', JSON.stringify(p.red, null, 2));
   if (p.png) await fs.writeFile('debug/pagina.png', p.png);
@@ -63,13 +68,13 @@ try {
     const p = await leerPagina(browser);
     ultimo = p;
     let datos = null;
-    for (const t of [p.simple, p.profundo]) { const d = parsearLecturas(t); if (d && validar(d).length === 0) { datos = d; break; } }
-    if (!datos) { motivo = `Intento ${intento}: no se encontraron las tres lecturas en el texto de la página.`; console.warn(motivo); await dormir(60000); continue; }
-    const fechas = fechasEnTexto(p.simple + '\n' + p.profundo);
+    for (const t of [p.simple, p.profundo, p.frames]) { const d = parsearLecturas(t); if (d && validar(d).length === 0) { datos = d; break; } }
+    if (!datos) { motivo = `Intento ${intento}: no se encontraron la lectura y el evangelio en el texto de la página.`; console.warn(motivo); await dormir(60000); continue; }
+    const fechas = fechasEnTexto(p.simple + '\n' + p.profundo + '\n' + p.frames);
     if (fechas.length && !fechas.some(f => f.dia === diaHoy && f.mes === mesHoy)) {
       motivo = `Intento ${intento}: la página muestra otra fecha (${JSON.stringify(fechas.slice(0, 3))}) y hoy es ${fecha}.`; console.warn(motivo); await dormir(60000); continue;
     }
-    const nuevo = { fecha, fechaTexto, ...datos, fuente: { nombre: 'Ordo Colombiano · Conferencia Episcopal de Colombia', url: URL_ORDO } };
+    const nuevo = { fecha, fechaTexto, ...datos, fuente: { nombre: 'Vatican News', url: URL_FUENTE } };
     let previo = null; try { previo = JSON.parse(await fs.readFile(SALIDA, 'utf8')); } catch { /* primera vez */ }
     const igual = previo && JSON.stringify({ ...previo, actualizado: 0 }) === JSON.stringify({ ...nuevo, actualizado: 0 });
     if (igual) console.log('Las lecturas ya estaban al día. Sin cambios.');
