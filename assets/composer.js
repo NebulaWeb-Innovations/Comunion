@@ -15,6 +15,7 @@
     post: { title: 'Nueva publicación', cta: 'Compartir', icon: 'image-plus', hue: '#d4a017', media: 'req', fmt: true, max: 500, ph: 'Escribe un pie de foto… ¿qué quieres compartir con la comunidad?', note: 'Visible para toda la comunidad', ni: 'users', pickT: 'Elige una foto para compartir', pickS: 'Arrastra una imagen aquí o elígela de tu galería.', ok: 'Publicación compartida', jpg: 220000 },
     historia: { title: 'Nueva historia', cta: 'Subir', icon: 'plus', hue: '#a78bfa', media: 'req', fmt: false, max: 200, ph: 'Añade unas palabras a tu historia…', note: 'Desaparece en 24 horas', ni: 'clock', pickT: 'Sube una foto a tu historia', pickS: 'Se verá en vertical durante 24 horas.', ok: 'Historia subida (dura 24 h)', jpg: 240000 },
     testimonio: { title: 'Compartir testimonio', cta: 'Publicar', icon: 'sparkles', hue: '#2dd4bf', media: 'opt', fmt: true, max: 500, ph: 'Cuéntanos cómo actuó Dios en tu vida…', note: 'Se publica en el inicio con la etiqueta Testimonio', ni: 'sparkles', pickT: 'Una foto para tu testimonio', pickS: 'Es opcional: también puedes continuar solo con texto.', ok: 'Testimonio publicado en Publicaciones', jpg: 220000 },
+    reel: { title: 'Nuevo reel', cta: 'Compartir', icon: 'film', hue: '#38bdf8', media: 'video', max: 300, ph: 'Escribe un pie para tu reel…', note: 'Se verá en Publicaciones y en Reels', ni: 'film', pickT: 'Sube un video corto', pickS: 'Hasta 90 segundos. Se ve mejor en vertical.', ok: 'Reel compartido' },
     intencion: { title: 'Pedir oración', cta: 'Publicar', icon: 'hand', hue: '#fb7185', media: 'none', max: 500, ph: 'Escribe tu intención. La comunidad rezará contigo…', note: 'Aparece en el Muro de intenciones', ni: 'hand', ok: 'Intención publicada' },
     circulo: { title: 'Iniciar rosario', cta: 'Crear círculo', icon: 'flame', hue: '#f59e0b', media: 'none', max: 300, ph: '¿Por quién o por qué rezarán juntos?', note: 'Otras personas podrán unirse al círculo', ni: 'users', ok: 'Círculo creado' }
   };
@@ -42,22 +43,23 @@
       kind = ALIAS[kind] || kind;
       const K = KINDS[kind]; if (!K) return;
       if (cur) cur(true);
-      const st = { step: K.media === 'none' ? 'edit' : 'pick', img: null, url: '', z: 1, rot: 0, ox: 0, oy: 0, fmt: 'v', texto: '', titulo: '', cat: '', catTxt: '', name: '', time: '', city: '', busy: false, error: '', skip: false };
+      const st = { video: null, prog: 0, step: K.media === 'none' ? 'edit' : 'pick', img: null, url: '', z: 1, rot: 0, ox: 0, oy: 0, fmt: 'v', texto: '', titulo: '', cat: '', catTxt: '', name: '', time: '', city: '', busy: false, error: '', skip: false };
       const ov = document.createElement('div');
       ov.className = 'fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center md:p-6';
       ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', K.title);
       document.body.appendChild(ov);
-      const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.hidden = true; document.body.appendChild(fi);
+      const fi = document.createElement('input'); fi.type = 'file'; fi.accept = kind === 'reel' ? 'video/*' : 'image/*'; fi.hidden = true; document.body.appendChild(fi);
       const prevOv = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
 
       const fk = () => kind === 'historia' ? 'h' : st.fmt;
       const me = () => (window.Auth || {}).user || null;
       const nombre = () => { const u = me(); return u ? (u.nombre || (u.email || '').split('@')[0] || 'Tú') : 'Tú'; };
-      const dirty = () => !!(st.img || st.texto || st.titulo || st.name || st.cat);
+      const dirty = () => !!(st.img || st.video || st.texto || st.titulo || st.name || st.cat);
 
       function close(force) {
         if (!force && dirty() && !confirm('¿Descartar lo que escribiste?')) return;
         if (st.url) URL.revokeObjectURL(st.url);
+        if (st.video) URL.revokeObjectURL(st.video.url);
         document.removeEventListener('keydown', onKey);
         document.documentElement.style.overflow = prevOv;
         ov.remove(); fi.remove(); cur = null;
@@ -102,7 +104,51 @@
         im.onerror = () => { URL.revokeObjectURL(url); st.error = 'No pudimos abrir esa imagen.'; render(); };
         im.src = url;
       }
-      fi.onchange = () => loadFile(fi.files && fi.files[0]);
+      function loadVideo(f) {
+        if (!f || !f.type.startsWith('video/')) { st.error = 'Elige un archivo de video.'; return render(); }
+        if (f.size > 100e6) { st.error = 'El video pesa más de 100 MB.'; return render(); }
+        const url = URL.createObjectURL(f), v = document.createElement('video'); v.preload = 'metadata';
+        let hecho = false;
+        const fin = dur => {
+          if (hecho) return; hecho = true;
+          if (dur > 90) { URL.revokeObjectURL(url); st.error = 'El video dura más de 90 segundos.'; return render(); }
+          if (st.video) URL.revokeObjectURL(st.video.url);
+          Object.assign(st, { video: { file: f, url, dur }, step: 'edit', error: '' }); render();
+        };
+        v.onloadedmetadata = () => fin(v.duration || 0);
+        v.onerror = () => { if (hecho) return; hecho = true; URL.revokeObjectURL(url); st.error = 'No pudimos abrir ese video.'; render(); };
+        setTimeout(() => fin(0), 4000);
+        v.src = url;
+      }
+      const cargar = f => kind === 'reel' ? loadVideo(f) : loadFile(f);
+      function subirVideo(file, cfg) {
+        return new Promise(res => {
+          const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', cfg.uploadPreset); fd.append('folder', 'comunion/reels');
+          const x = new XMLHttpRequest();
+          x.open('POST', 'https://api.cloudinary.com/v1_1/' + encodeURIComponent(cfg.cloudName) + '/video/upload');
+          x.upload.onprogress = e => {
+            if (!e.lengthComputable) return;
+            st.prog = Math.round(e.loaded / e.total * 100);
+            const b = ov.querySelector('#cp-up'), t = ov.querySelector('#cp-upt');
+            if (b) b.style.width = st.prog + '%'; if (t) t.textContent = 'Subiendo… ' + st.prog + '%';
+          };
+          x.onerror = () => res({ error: 'No se pudo subir el video. Revisa tu conexión.' });
+          x.onload = () => {
+            try {
+              const j = JSON.parse(x.responseText);
+              if (x.status >= 200 && x.status < 300 && j.secure_url) {
+                const base = j.secure_url;
+                res({
+                  video: base.replace('/upload/', '/upload/q_auto,vc_h264,w_720,c_limit/').replace(/\.[A-Za-z0-9]+$/, '.mp4'),
+                  poster: base.replace('/upload/', '/upload/so_0,w_720,c_limit,q_auto/').replace(/\.[A-Za-z0-9]+$/, '.jpg')
+                });
+              } else res({ error: (j.error && j.error.message) || 'El servicio de videos rechazó el archivo.' });
+            } catch (e) { res({ error: 'Respuesta inesperada al subir el video.' }); }
+          };
+          x.send(fd);
+        });
+      }
+      fi.onchange = () => cargar(fi.files && fi.files[0]);
       const pickFile = cam => { if (cam) fi.setAttribute('capture', 'environment'); else fi.removeAttribute('capture'); fi.value = ''; fi.click(); };
 
       // ── piezas de diseño ──
@@ -132,9 +178,13 @@
           <button data-c="gallery" class="rounded-full bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold">Elegir de la galería</button>
           <button data-c="camera" class="md:hidden rounded-full border px-6 py-2.5 text-sm font-medium">Tomar foto</button>
           ${K.media === 'opt' ? '<button data-c="textonly" class="rounded-full border px-6 py-2.5 text-sm font-medium">Continuar sin foto</button>' : ''}
-        </div>${err()}</div>`;
+          ${kind === 'post' ? '<button data-c="reel" class="rounded-full border px-6 py-2.5 text-sm font-medium">Subir un reel (video)</button>' : ''}
+        </div>${kind === 'reel' && !((window.COMUNION_CFG || {}).cloudName) ? '<p class="text-xs mt-5 max-w-xs" style="color:#fbbf24">Falta conectar el almacenamiento de videos (Cloudinary). Revisa assets/config.js.</p>' : ''}${err()}</div>`;
 
-      const mediaLeft = () => st.img ? `<div class="md:w-[56%] md:h-full flex flex-col items-center gap-3 p-4" style="background:radial-gradient(circle at 50% 0%,${K.hue}1f,transparent 65%)">
+      const reelLeft = () => `<div class="md:w-[56%] md:h-full flex flex-col items-center justify-center gap-3 p-4" style="background:radial-gradient(circle at 50% 0%,${K.hue}1f,transparent 65%)">
+          <video src="${st.video.url}" controls playsinline class="max-h-[46vh] md:max-h-[72%] max-w-full rounded-2xl shadow-2xl bg-black"></video>
+          <p class="text-xs text-muted-foreground">${st.video.dur ? Math.round(st.video.dur) + ' s · ' : ''}<button data-c="gallery" class="underline">Cambiar video</button></p></div>`;
+      const mediaLeft = () => kind === 'reel' ? reelLeft() : st.img ? `<div class="md:w-[56%] md:h-full flex flex-col items-center gap-3 p-4" style="background:radial-gradient(circle at 50% 0%,${K.hue}1f,transparent 65%)">
           <div id="cp-box" class="w-full h-[42vh] md:h-auto md:flex-1 md:min-h-0 flex items-center justify-center"><canvas id="cp-cv" class="rounded-2xl touch-none shadow-2xl" style="cursor:grab"></canvas></div>
           <div class="flex items-center gap-3 w-full max-w-sm"><input id="cp-z" type="range" min="1" max="3" step="0.01" value="${st.z}" aria-label="Zoom" class="flex-1" style="accent-color:${K.hue}"><button data-c="rot" aria-label="Girar" class="w-9 h-9 rounded-full border flex items-center justify-center">${ic('rotate-cw', 'w-4 h-4')}</button><button data-c="gallery" class="text-xs underline">Cambiar foto</button></div>
           ${K.fmt ? `<div class="flex rounded-full border p-0.5 text-xs">${[['v', 'Vertical'], ['s', 'Cuadrada']].map(([f, l]) => `<button data-c="fmt" data-f="${f}" class="px-4 py-1.5 rounded-full ${st.fmt === f ? 'bg-primary text-primary-foreground' : ''}">${l}</button>`).join('')}</div>` : ''}
@@ -161,7 +211,8 @@
           ${textArea(4, K.ph)}${noteRow()}${err()}`;
         else inner = `${authorRow()}
           ${kind === 'testimonio' ? `${field('cp-ti', 'Título', 'Mi testimonio', st.titulo, 80)}<span class="inline-block text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700" style="box-shadow:0 0 9px rgba(45,212,191,.55)">Testimonio</span>` : ''}
-          ${textArea(kind === 'historia' ? 4 : 6, K.ph)}${noteRow()}${err()}`;
+          ${textArea(kind === 'historia' ? 4 : 6, K.ph)}${noteRow()}
+          ${kind === 'reel' && st.busy ? `<div><div class="h-1.5 rounded-full bg-secondary overflow-hidden"><div id="cp-up" class="h-full" style="width:${st.prog}%;background:${K.hue}"></div></div><p id="cp-upt" class="text-xs text-muted-foreground mt-1">Subiendo… ${st.prog}%</p></div>` : ''}${err()}`;
         return `<div class="md:w-[${kind === 'intencion' || kind === 'circulo' ? '54' : '44'}%] md:h-full md:overflow-y-auto border-t md:border-t-0 md:border-l p-5 space-y-4" style="--cp-h:${K.hue}">${inner}</div>`;
       };
 
@@ -185,6 +236,7 @@
         const t = st.texto.trim();
         let msg = '';
         if ((kind === 'post' || kind === 'historia') && !st.img) msg = 'Elige una foto primero.';
+        else if (kind === 'reel' && !st.video) msg = 'Elige un video primero.';
         else if (kind === 'testimonio' && !t) msg = 'Cuéntanos tu testimonio.';
         else if (kind === 'intencion' && !st.cat) msg = 'Elige el tipo de intención.';
         else if (kind === 'intencion' && st.cat === 'otros' && !st.catTxt.trim()) msg = 'Escribe el tipo de intención.';
@@ -197,6 +249,11 @@
           if (kind === 'post') r = await PF.add('post', t, exportJpeg());
           else if (kind === 'historia') r = await PF.add('historia', t, exportJpeg());
           else if (kind === 'testimonio') r = await PF.add('post', t, st.img ? exportJpeg() : '', { sub: 'testimonio', titulo: st.titulo.trim() || 'Mi testimonio' });
+          else if (kind === 'reel') {
+            const cfg = window.COMUNION_CFG || {};
+            if (!cfg.cloudName || !cfg.uploadPreset) r = { error: 'Falta conectar el almacenamiento de videos (assets/config.js).' };
+            else { const up = await subirVideo(st.video.file, cfg); r = up.error ? up : await PF.add('post', t, '', { sub: 'reel', video: up.video, poster: up.poster }); }
+          }
           else if (kind === 'intencion') r = await PF.add('intencion', t, '', { cat: st.cat, catTxt: st.catTxt.trim() });
           else dispatchEvent(new CustomEvent('pf-circle', { detail: { name: st.name.trim(), desc: t, time: st.time.trim(), city: st.city.trim() } }));
         } catch (e) { r = { error: 'No se pudo enviar. Inténtalo de nuevo.' }; }
@@ -215,7 +272,8 @@
         else if (c === 'gallery') pickFile(false);
         else if (c === 'camera') pickFile(true);
         else if (c === 'textonly') { st.skip = true; st.step = 'edit'; st.error = ''; render(); }
-        else if (c === 'back') { st.step = 'pick'; st.img = null; st.skip = false; st.error = ''; render(); }
+        else if (c === 'reel') { close(true); CP.open('reel'); }
+        else if (c === 'back') { st.step = 'pick'; st.img = null; st.video = null; st.skip = false; st.error = ''; render(); }
         else if (c === 'rot') { st.rot = (st.rot + 1) % 4; st.ox = st.oy = 0; render(); }
         else if (c === 'fmt') { st.fmt = b.dataset.f; st.ox = st.oy = 0; render(); }
         else if (c === 'cat') { st.cat = b.dataset.cat; render(); }
@@ -241,7 +299,7 @@
       });
       ov.addEventListener('dragover', e => { if (st.step !== 'pick') return; e.preventDefault(); const z = e.target.closest('[data-drop]'); if (z) z.classList.add('cp-dropon'); });
       ov.addEventListener('dragleave', e => { const z = e.target.closest('[data-drop]'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('cp-dropon'); });
-      ov.addEventListener('drop', e => { if (st.step !== 'pick') return; e.preventDefault(); const z = ov.querySelector('[data-drop]'); if (z) z.classList.remove('cp-dropon'); loadFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+      ov.addEventListener('drop', e => { if (st.step !== 'pick') return; e.preventDefault(); const z = ov.querySelector('[data-drop]'); if (z) z.classList.remove('cp-dropon'); cargar(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
 
       render();
       const first = ov.querySelector('#cp-t, #cp-nm'); if (first && st.step === 'edit') first.focus();

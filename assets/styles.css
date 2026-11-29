@@ -77,3 +77,10 @@ body{background:hsl(var(--background));color:hsl(var(--foreground));font-family:
 .cp-card{animation:cpup .22s ease-out}
 .cp-dropon{outline:2px dashed var(--cp-h,#d4a017);outline-offset:-14px;background:rgba(212,160,23,.07)}
 @media (prefers-reduced-motion:reduce){.cp-glow,.cp-card{animation:none}}
+
+/* Historias: barra de tiempo animada, pausa al mantener pulsado */
+@keyframes stbar{from{width:0}to{width:100%}}
+.st-paused [data-bar]{animation-play-state:paused}
+/* Reels: scroll vertical tipo Instagram */
+#reels{scrollbar-width:none}
+#reels::-webkit-scrollbar{display:none}

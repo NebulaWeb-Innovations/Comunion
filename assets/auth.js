@@ -76,8 +76,12 @@ async function init() {
   }
 }
 
-const mapPub = x => { const v = x.data(); return { id: x.id, uid: v.uid, autor: v.autor || 'Usuario', tipo: v.tipo, texto: v.texto || '', img: v.img || '', ms: v.ms || 0, expira: v.expira || 0, likes: Array.isArray(v.likes) ? v.likes : [], nCom: v.nCom || 0, oran: Array.isArray(v.oran) ? v.oran : [], cat: v.cat || '', catTxt: v.catTxt || '', sub: v.sub || '', titulo: v.titulo || '' }; };
+const mapPub = x => { const v = x.data(); return { id: x.id, uid: v.uid, autor: v.autor || 'Usuario', tipo: v.tipo, texto: v.texto || '', img: v.img || '', ms: v.ms || 0, expira: v.expira || 0, likes: Array.isArray(v.likes) ? v.likes : [], nCom: v.nCom || 0, nRep: v.nRep || 0, cm2: Array.isArray(v.cm2) ? v.cm2.slice(0, 2) : [], video: v.video || '', poster: v.poster || '', rp: refObj(v.rp), ref: refObj(v.ref), oran: Array.isArray(v.oran) ? v.oran : [], cat: v.cat || '', catTxt: v.catTxt || '', sub: v.sub || '', titulo: v.titulo || '' }; };
 const myName = u => u.displayName || Auth.profile?.nombre || (u.email || '').split('@')[0] || 'Usuario';
+const refObj = o => (o && typeof o === 'object') ? { id: String(o.id || ''), uid: String(o.uid || ''), autor: String(o.autor || '').slice(0, 60) } : null;
+const RE_ID = /^[A-Za-z0-9]{6,60}$/;
+const RE_VID = /^https:\/\/res\.cloudinary\.com\/[A-Za-z0-9_-]+\/video\/upload\/[^\s"'<>]{5,400}$/;
+const refOk = o => o && RE_ID.test(String(o.id || '')) && RE_ID.test(String(o.uid || ''));
 const CATS = ['gratitud', 'familia', 'sanacion', 'vocacion', 'otros'];
 
 Object.assign(Auth, {
@@ -140,7 +144,7 @@ Object.assign(Auth, {
     } catch (e) { return fail(e); }
   },
 
-  async publish({ tipo, texto, img, cat, catTxt, sub, titulo }) {
+  async publish({ tipo, texto, img, cat, catTxt, sub, titulo, video, poster, rp, ref }) {
     if (!F) return NOCFG;
     const u = F.auth.currentUser;
     if (!u) return { error: 'Inicia sesión primero.' };
@@ -148,8 +152,11 @@ Object.assign(Auth, {
     texto = String(texto || '').trim().slice(0, 500);
     img = img || '';
     if (img && (!/^data:image\/jpeg;base64,/.test(img) || img.length > 700000)) return { error: 'La imagen no es válida o es demasiado grande.' };
-    if (!texto && !img) return { error: 'Escribe algo o agrega una imagen.' };
-    const d = { uid: u.uid, autor: myName(u), tipo, texto, img, ms: Date.now(), likes: [], nCom: 0, oran: [] };
+    if (video && !RE_VID.test(video)) return { error: 'El video no es válido.' };
+    if (rp && !refOk(rp)) return { error: 'No se pudo repostear esa publicación.' };
+    if (ref && !refOk(ref)) return { error: 'No se pudo compartir esa publicación.' };
+    if (!texto && !img && !video) return { error: 'Escribe algo o agrega una imagen.' };
+    const d = { uid: u.uid, autor: myName(u), tipo, texto, img, ms: Date.now(), likes: [], nCom: 0, nRep: 0, cm2: [], oran: [] };
     if (tipo === 'historia') d.expira = d.ms + 864e5;
     if (tipo === 'intencion') {
       if (!CATS.includes(cat)) return { error: 'Elige el tipo de intención.' };
@@ -161,6 +168,9 @@ Object.assign(Auth, {
       }
     }
     if (tipo === 'post' && sub === 'testimonio') { d.sub = 'testimonio'; d.titulo = String(titulo || '').trim().slice(0, 80); }
+    if (tipo === 'post' && video) { d.video = video; if (poster && RE_VID.test(poster)) d.poster = poster; if (sub === 'reel') d.sub = 'reel'; }
+    if (tipo === 'post' && rp) d.rp = refObj(rp);
+    if (tipo === 'historia' && ref) d.ref = refObj(ref);
     try {
       const r = await F.addDoc(F.collection(F.db, 'publicaciones'), { ...d, creado: F.serverTimestamp() });
       return { ok: true, item: { id: r.id, ...d } };
@@ -213,7 +223,7 @@ Object.assign(Auth, {
     } catch (e) { return { ...fail(e), items: [] }; }
   },
 
-  async comment(id, texto) {
+  async comment(id, texto, first2) {
     if (!F) return NOCFG;
     const u = F.auth.currentUser;
     if (!u) return { error: 'Inicia sesión primero.' };
@@ -222,16 +232,20 @@ Object.assign(Auth, {
     const d = { uid: u.uid, autor: myName(u), texto, ms: Date.now() };
     try {
       const r = await F.addDoc(F.collection(F.db, 'publicaciones', id, 'comentarios'), d);
-      F.updateDoc(F.doc(F.db, 'publicaciones', id), { nCom: F.increment(1) }).catch(() => {});
+      const cambio = { nCom: F.increment(1) };
+      if (first2) cambio.cm2 = F.arrayUnion({ id: r.id, ...d });   // guarda los dos primeros para mostrarlos en cada publicación
+      F.updateDoc(F.doc(F.db, 'publicaciones', id), cambio).catch(() => {});
       return { ok: true, item: { id: r.id, ...d } };
     } catch (e) { return fail(e); }
   },
 
-  async removeComment(id, cid) {
+  async removeComment(id, cid, cobj) {
     if (!F) return NOCFG;
     try {
       await F.deleteDoc(F.doc(F.db, 'publicaciones', id, 'comentarios', cid));
-      F.updateDoc(F.doc(F.db, 'publicaciones', id), { nCom: F.increment(-1) }).catch(() => {});
+      const cambio = { nCom: F.increment(-1) };
+      if (cobj) cambio.cm2 = F.arrayRemove({ id: cobj.id, uid: cobj.uid, autor: cobj.autor, texto: cobj.texto, ms: cobj.ms });
+      F.updateDoc(F.doc(F.db, 'publicaciones', id), cambio).catch(() => {});
       return { ok: true };
     } catch (e) { return fail(e); }
   },
@@ -386,6 +400,25 @@ Object.assign(Auth, {
       .then(s => s.docs.forEach(d => uids.add(d.id))).catch(() => {}));
     await Promise.all(jobs);
     return Promise.all([...uids].slice(0, 15).map(async uid => ({ uid, ...(await Auth.userInfo(uid)) })));
+  },
+
+  // Los dos primeros comentarios (para publicaciones anteriores a la vista previa)
+  async commentsPreview(id) {
+    if (!F) return [];
+    try {
+      const s = await F.getDocs(F.query(F.collection(F.db, 'publicaciones', id, 'comentarios'), F.orderBy('ms', 'asc'), F.limit(2)));
+      return s.docs.map(x => { const v = x.data(); return { id: x.id, uid: v.uid, autor: v.autor || 'Usuario', texto: v.texto || '', ms: v.ms || 0 }; });
+    } catch (e) { return []; }
+  },
+  async setCm2(id, arr) {
+    if (!F) return;
+    try { await F.updateDoc(F.doc(F.db, 'publicaciones', id), { cm2: arr.slice(0, 2).map(c => ({ id: c.id, uid: c.uid, autor: c.autor, texto: c.texto, ms: c.ms })) }); } catch (e) { /* no es crítico */ }
+  },
+
+  // Suma o resta un contador de la publicación original (reposts).
+  async bump(id, campo, n) {
+    if (!F || campo !== 'nRep') return;
+    try { await F.updateDoc(F.doc(F.db, 'publicaciones', id), { [campo]: F.increment(n) }); } catch (e) { /* no es crítico */ }
   },
 
   // Unirse en oración a una intención

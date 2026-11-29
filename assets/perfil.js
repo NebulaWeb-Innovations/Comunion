@@ -6,9 +6,13 @@
   const safeImg = s => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s || '') ? s : '';
   const ic = (n, k = 'w-4 h-4') => `<i data-lucide="${n}" class="${k}"></i>`;
   const A = () => window.Auth;
-  const PF = { items: [], loaded: false, uid: null, feedItems: [], wall: [], fLoaded: false, shown: 10, open: new Set(), cm: {}, users: {}, notifs: [], bellOpen: false, wallNew: false, vu: null, fol: { seg: [], sig: [] }, unsub: [], sub: null, hist: [], q: '', sres: null };
+  const PF = { items: [], loaded: false, uid: null, feedItems: [], wall: [], fLoaded: false, shown: 10, open: new Set(), cm: {}, users: {}, notifs: [], bellOpen: false, wallNew: false, vu: null, fol: { seg: [], sig: [] }, unsub: [], sub: null, hist: [], q: '', sres: null, tried: new Set() };
   window.PF = PF;
-  const upd = () => dispatchEvent(new Event('pf-update'));
+  const upd = () => {   // conserva la posición del scroll de Reels al repintar
+    const sc = document.getElementById('reels'), top = sc ? sc.scrollTop : 0;
+    dispatchEvent(new Event('pf-update'));
+    if (top) { const s2 = document.getElementById('reels'); if (s2) s2.scrollTop = top; }
+  };
   const say = t => {
     const e = document.createElement('div');
     e.className = 'fixed left-1/2 -translate-x-1/2 z-[90] bg-card border rounded-xl shadow-lg px-4 py-3 text-sm font-medium';
@@ -58,7 +62,7 @@
     const a = A(); if (!a || !a.user) return;
     try {
       const f = await a.follows(a.user.uid);
-      const nt = item.tipo === 'historia' ? 'historia' : (item.sub === 'testimonio' ? 'testimonio' : 'post');
+      const nt = item.tipo === 'historia' ? 'historia' : item.rp ? 'compartio' : item.sub === 'reel' ? 'reel' : (item.sub === 'testimonio' ? 'testimonio' : 'post');
       f.seg.slice(0, 200).forEach(x => a.notify(x.uid, { tipo: nt, post: item.id }));
     } catch (e) { /* no es crítico */ }
   }
@@ -67,9 +71,7 @@
     const tag = k ? 'button' : 'div', at = k ? ` data-pf="lista" data-k="${k}" data-w="${w}"` : '';
     return `<${tag}${at} class="bg-card rounded-2xl border p-4 text-center"><p class="font-display text-3xl gold-text">${n}</p><p class="text-xs text-muted-foreground mt-1">${l}</p></${tag}>`;
   }).join('')}</div>`;
-  const tileHtml = i => i.img
-    ? `<button data-pf="ver" data-id="${esc(i.id)}" class="aspect-[4/5] bg-secondary overflow-hidden"><img src="${safeImg(i.img)}" alt="" class="w-full h-full object-cover"></button>`
-    : `<button data-pf="ver" data-id="${esc(i.id)}" class="aspect-[4/5] bg-secondary p-3 text-left text-xs overflow-hidden">${esc(i.texto).slice(0, 140)}</button>`;
+  const tileHtml = i => { const th = thumbSrc(i); return `<div class="relative aspect-[4/5] bg-secondary overflow-hidden"><button data-pf="ver" data-id="${esc(i.id)}" class="w-full h-full ${th ? '' : 'p-3 text-left text-xs overflow-hidden'}">${th ? `<img src="${esc(th)}" alt="" class="w-full h-full object-cover">` : esc(i.titulo || i.texto).slice(0, 140)}</button>${badges(i)}</div>`; };
 
   PF.loadUsers = async uids => {
     const need = [...new Set(uids)].filter(x => okId(x) && !PF.users[x]);
@@ -95,7 +97,7 @@
   function stop() {
     PF.unsub.forEach(f => { try { f(); } catch (e) {} });
     PF.unsub = []; PF.sub = null; PF.notifs = []; PF.wall = []; PF.wallNew = false; PF.bellOpen = false;
-    PF.fol = { seg: [], sig: [] }; PF.hist = []; PF.users = {}; PF.feedItems = []; PF.fLoaded = false; PF.cm = {}; PF.open = new Set(); PF.vu = null;
+    PF.fol = { seg: [], sig: [] }; PF.hist = []; PF.tried = new Set(); PF.users = {}; PF.feedItems = []; PF.fLoaded = false; PF.cm = {}; PF.open = new Set(); PF.vu = null;
   }
   function start() {
     const a = A();
@@ -134,6 +136,7 @@
     if (po.error) say(po.error);
     PF.feedItems = po.items || []; PF.hist = hi.items || []; PF.fLoaded = true; upd();
     PF.loadUsers(PF.feedItems.slice(0, PF.shown + 10).map(i => i.uid));
+    PF.backfill(PF.feedItems.slice(0, PF.shown + 10));
   };
   const boot = () => { start(); PF.load(); };
   addEventListener('authchange', boot);
@@ -163,29 +166,55 @@
     return r;
   };
 
-  // ── Sección "Publicaciones" del inicio ──
+  // ── Video: solo se aceptan enlaces de Cloudinary ──
+  const okVideo = u => /^https:\/\/res\.cloudinary\.com\/[A-Za-z0-9_-]+\/(video|image)\/upload\/[^\s"'<>]{5,400}$/.test(u || '');
+  PF.okVideo = okVideo;
+  const thumbSrc = i => safeImg(i.img) || (okVideo(i.poster) ? i.poster : '');
+  const badges = i => (i.video ? '<span class="absolute top-1.5 left-1.5 text-[11px] px-1.5 py-0.5 rounded bg-black/60 text-white">▶</span>' : '') + (i.rp ? '<span class="absolute bottom-1.5 left-1.5 text-[11px] px-1.5 py-0.5 rounded bg-black/60 text-white">↻</span>' : '');
+
+  // ── Tarjeta de publicación del inicio ──
+  const mediaHtml = o => {
+    if (o.video && okVideo(o.video)) {
+      return `<div class="relative bg-black"><video data-auto muted loop playsinline preload="metadata" poster="${esc(thumbSrc(o))}" src="${esc(o.video)}" class="w-full max-h-[80vh] mx-auto block"></video><button data-pf="mute" aria-label="Activar o quitar el sonido" class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white text-base">🔇</button></div>`;
+    }
+    return o.img ? `<img src="${safeImg(o.img)}" alt="" class="w-full block">` : '';
+  };
+  const nRepDe = i => ((i.rp ? (PF.feedItems.find(x => x.id === i.rp.id) || {}).nRep : i.nRep) || 0);
+  const cardHtml = i => {
+    const u = A().user, likes = i.likes || [], liked = likes.includes(u.uid), open = PF.open.has(i.id), cm = PF.cm[i.id], id = esc(i.id);
+    const au = i.rp ? i.rp : { uid: i.uid, autor: i.autor };
+    const prev = (i.cm2 || []).slice(0, 2);
+    return `<article class="bg-card rounded-2xl border overflow-hidden">
+      ${i.rp ? `<p class="px-4 pt-3 text-xs text-muted-foreground">↻ ${who(i.uid, i.autor)} repostó</p>` : ''}
+      <div class="flex items-center gap-3 p-4">${avatar(au.uid, au.autor, 'w-10 h-10')}<div class="flex-1 min-w-0"><p class="text-sm truncate">${who(au.uid, au.autor)}</p>${i.sub === 'testimonio' ? '<span class="inline-block mt-0.5 text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700" style="box-shadow:0 0 9px rgba(45,212,191,.55)">Testimonio</span>' : ''}${i.video ? '<span class="inline-block mt-0.5 text-xs px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">Reel</span>' : ''}<p class="text-xs text-muted-foreground">${fecha(i.ms)}</p></div>${i.uid === u.uid ? `<button data-pf="borrar" data-id="${id}" class="text-xs text-muted-foreground underline">Eliminar</button>` : ''}</div>
+      ${mediaHtml(i)}
+      ${i.titulo ? `<h3 class="font-display text-xl px-4 pt-3 leading-snug">${esc(i.titulo)}</h3>` : ''}
+      ${i.texto ? `<p class="px-4 pt-3 text-base leading-relaxed whitespace-pre-wrap">${esc(i.texto)}</p>` : ''}
+      <div class="flex items-center gap-5 px-4 py-3">
+        <button data-pf="like" data-id="${id}" aria-pressed="${liked}" class="inline-flex items-center gap-1.5 text-sm ${liked ? 'text-primary font-semibold' : 'text-muted-foreground'}">${ic('heart', liked ? 'w-5 h-5 fill-current' : 'w-5 h-5')} ${likes.length}</button>
+        <button data-pf="coment" data-id="${id}" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">${ic('message-circle', 'w-5 h-5')} ${i.nCom || 0}</button>
+        <button data-pf="compartir" data-id="${id}" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground" aria-label="Compartir">${ic('repeat-2', 'w-5 h-5')} ${nRepDe(i) || ''}</button>
+      </div>
+      ${!open && prev.length ? `<div class="px-4 pb-3 space-y-1">${prev.map(c => `<p class="text-sm leading-snug">${who(c.uid, c.autor)} ${esc(c.texto)}</p>`).join('')}${(i.nCom || 0) > prev.length ? `<button data-pf="coment" data-id="${id}" class="text-xs text-muted-foreground">Ver los ${i.nCom} comentarios</button>` : ''}</div>` : ''}
+      ${open ? `<div class="border-t px-4 py-3 space-y-3">${cm === undefined ? '<p class="text-xs text-muted-foreground">Cargando…</p>' : cm.map(c => `<p class="text-sm">${who(c.uid, c.autor)} · ${esc(c.texto)}${c.uid === u.uid ? ` <button data-pf="borrar-c" data-id="${id}" data-c="${esc(c.id)}" class="text-xs text-muted-foreground underline ml-1">Eliminar</button>` : ''}</p>`).join('')}<div class="flex gap-2"><input data-cin="${id}" maxlength="300" placeholder="Escribe un comentario…" class="flex-1 h-10 rounded-md border bg-transparent px-3 text-sm"><button data-pf="comentar" data-id="${id}" class="rounded-full bg-primary text-primary-foreground px-4 text-sm font-semibold">Enviar</button></div></div>` : ''}
+    </article>`;
+  };
   PF.feed = () => {
     const a = A() || {}, u = a.user;
-    const head = `<div class="flex items-center justify-between"><h2 class="font-display text-xl">Publicaciones</h2><span class="flex gap-2"><button data-pf="refrescar" aria-label="Actualizar" class="rounded-full border px-3 py-1.5 text-sm">${ic('refresh-cw')}</button><button data-pf="nuevo-post" class="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-sm font-semibold">${ic('image-plus')} Publicar</button></span></div>`;
+    const head = `<div class="flex items-center justify-between"><h2 class="font-display text-xl">Publicaciones</h2><span class="flex gap-2"><button data-pf="refrescar" aria-label="Actualizar" class="rounded-full border px-3 py-1.5 text-sm">${ic('refresh-cw')}</button><button data-pf="nuevo-reel" class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold">${ic('film')} Reel</button><button data-pf="nuevo-post" class="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-sm font-semibold">${ic('image-plus')} Publicar</button></span></div>`;
     if (!u) return head + '<p class="text-sm text-muted-foreground">Inicia sesión para ver las publicaciones. <a href="login.html?next=index.html" class="font-semibold underline">Iniciar sesión</a></p>';
     if (!PF.fLoaded) return head + '<p class="text-sm text-muted-foreground">Cargando publicaciones…</p>';
-    const card = i => {
-      const likes = i.likes || [], liked = likes.includes(u.uid), open = PF.open.has(i.id), cm = PF.cm[i.id], id = esc(i.id);
-      return `<article class="bg-card rounded-2xl border overflow-hidden">
-        <div class="flex items-center gap-3 p-4">${avatar(i.uid, i.autor, 'w-10 h-10')}<div class="flex-1 min-w-0"><p class="text-sm truncate">${who(i.uid, i.autor)}</p>${i.sub === 'testimonio' ? '<span class="inline-block mt-0.5 text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700" style="box-shadow:0 0 9px rgba(45,212,191,.55)">Testimonio</span>' : ''}<p class="text-xs text-muted-foreground">${fecha(i.ms)}</p></div>${i.uid === u.uid ? `<button data-pf="borrar" data-id="${id}" class="text-xs text-muted-foreground underline">Eliminar</button>` : ''}</div>
-        ${i.img ? `<img src="${safeImg(i.img)}" alt="" class="w-full block">` : ''}
-        ${i.titulo ? `<h3 class="font-display text-xl px-4 pt-3 leading-snug">${esc(i.titulo)}</h3>` : ''}
-        ${i.texto ? `<p class="px-4 pt-3 text-base leading-relaxed whitespace-pre-wrap">${esc(i.texto)}</p>` : ''}
-        <div class="flex items-center gap-5 px-4 py-3">
-          <button data-pf="like" data-id="${id}" aria-pressed="${liked}" class="inline-flex items-center gap-1.5 text-sm ${liked ? 'text-primary font-semibold' : 'text-muted-foreground'}">${ic('heart', liked ? 'w-5 h-5 fill-current' : 'w-5 h-5')} ${likes.length}</button>
-          <button data-pf="coment" data-id="${id}" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">${ic('message-circle', 'w-5 h-5')} ${i.nCom || 0}</button>
-        </div>
-        ${open ? `<div class="border-t px-4 py-3 space-y-3">${cm === undefined ? '<p class="text-xs text-muted-foreground">Cargando…</p>' : cm.map(c => `<p class="text-sm">${who(c.uid, c.autor)} · ${esc(c.texto)}${c.uid === u.uid ? ` <button data-pf="borrar-c" data-id="${id}" data-c="${esc(c.id)}" class="text-xs text-muted-foreground underline ml-1">Eliminar</button>` : ''}</p>`).join('')}<div class="flex gap-2"><input data-cin="${id}" maxlength="300" placeholder="Escribe un comentario…" class="flex-1 h-10 rounded-md border bg-transparent px-3 text-sm"><button data-pf="comentar" data-id="${id}" class="rounded-full bg-primary text-primary-foreground px-4 text-sm font-semibold">Enviar</button></div></div>` : ''}
-      </article>`;
-    };
     const list = PF.feedItems.slice(0, PF.shown);
-    return head + (list.length ? list.map(card).join('') : '<p class="text-sm text-muted-foreground">Aún no hay publicaciones. ¡Sé la primera persona en publicar!</p>')
+    return head + (list.length ? list.map(cardHtml).join('') : '<p class="text-sm text-muted-foreground">Aún no hay publicaciones. ¡Sé la primera persona en publicar!</p>')
       + (PF.feedItems.length > PF.shown ? '<button data-pf="mas" class="w-full rounded-full border py-2.5 text-sm font-medium">Ver más</button>' : '');
+  };
+  // Publicaciones anteriores a la vista previa: se rellenan una sola vez con sus dos primeros comentarios
+  PF.backfill = async items => {
+    const need = items.filter(i => (i.nCom || 0) > 0 && !(i.cm2 && i.cm2.length) && !PF.tried.has(i.id)).slice(0, 12);
+    need.forEach(i => PF.tried.add(i.id));
+    if (!need.length) return;
+    await Promise.all(need.map(async i => { const l = await A().commentsPreview(i.id); if (l.length) { i.cm2 = l; A().setCm2(i.id, l); } }));
+    upd();
   };
 
   // ── Vista del perfil (la usa app.js) ──
@@ -201,9 +230,9 @@
     const ints = PF.items.filter(i => i.tipo === 'intencion');
     const hist = PF.items.filter(i => i.tipo === 'historia' && i.expira > now);
     const btn = (k, i, t, cls) => `<button data-pf="${k}" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${cls}">${ic(i)} ${t}</button>`;
-    const tile = i => `<div class="relative aspect-[4/5] bg-secondary overflow-hidden">${i.img
-      ? `<button data-pf="ver" data-id="${esc(i.id)}" class="w-full h-full"><img src="${safeImg(i.img)}" alt="" class="w-full h-full object-cover"></button>`
-      : `<button data-pf="ver" data-id="${esc(i.id)}" class="w-full h-full p-3 text-left text-xs overflow-hidden">${esc(i.titulo || i.texto).slice(0, 140)}</button>`}<button data-pf="borrar" data-id="${esc(i.id)}" aria-label="Quitar publicación" class="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">${ic('trash-2', 'w-4 h-4')}</button></div>`;
+    const tile = i => { const th = thumbSrc(i); return `<div class="relative aspect-[4/5] bg-secondary overflow-hidden">${th
+      ? `<button data-pf="ver" data-id="${esc(i.id)}" class="w-full h-full"><img src="${esc(th)}" alt="" class="w-full h-full object-cover"></button>`
+      : `<button data-pf="ver" data-id="${esc(i.id)}" class="w-full h-full p-3 text-left text-xs overflow-hidden">${esc(i.titulo || i.texto).slice(0, 140)}</button>`}${badges(i)}<button data-pf="borrar" data-id="${esc(i.id)}" aria-label="Quitar publicación" class="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">${ic('trash-2', 'w-4 h-4')}</button></div>`; };
     return wrap(`
       <div class="bg-card rounded-2xl border p-6 text-center">
         <div class="relative w-24 h-24 mx-auto">
@@ -217,6 +246,7 @@
         <div class="flex flex-wrap justify-center gap-2 mt-5">
           ${btn('nuevo-post', 'image-plus', 'Publicar', 'bg-primary text-primary-foreground')}
           ${btn('nuevo-historia', 'circle-plus', 'Historia', 'bg-accent/15 text-accent-foreground')}
+          ${btn('nuevo-reel', 'film', 'Reel', 'border')}
           ${btn('editar', 'pencil', 'Editar perfil', 'border')}
           ${btn('salir', 'log-out', 'Cerrar sesión', 'border')}
         </div>
@@ -276,13 +306,14 @@
     const a = A();
     if (!a || !a.user) return '';
     const n = PF.notifs.filter(x => !x.leido).length;
-    const TXT = { follow: 'empezó a seguirte', comment: 'comentó tu publicación', oracion: 'se unió en oración a tu intención', post: 'publicó algo nuevo', historia: 'subió una historia', testimonio: 'compartió un testimonio', reply: 'respondió en una publicación donde comentaste' };
+    const TXT = { follow: 'empezó a seguirte', comment: 'comentó tu publicación', oracion: 'se unió en oración a tu intención', post: 'publicó algo nuevo', repost: 'repostó tu publicación', reel: 'subió un reel', compartio: 'compartió una publicación', historia: 'subió una historia', testimonio: 'compartió un testimonio', reply: 'respondió en una publicación donde comentaste' };
     const panel = PF.bellOpen ? `<div class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-1.5rem)] bg-card border rounded-2xl shadow-xl max-h-[70vh] overflow-y-auto">
         <p class="font-display text-lg px-4 py-3 border-b">Notificaciones</p>
         ${PF.notifs.length ? PF.notifs.map(x => `<div class="flex items-center gap-3 px-4 py-3 border-b ${x.leido ? '' : 'bg-primary/5'}">${avatar(x.de, x.nombre, 'w-9 h-9')}<p class="text-sm flex-1 min-w-0">${who(x.de, x.nombre)} ${esc(TXT[x.tipo] || '')}</p><span class="text-xs text-muted-foreground shrink-0">${rel(x.ms)}</span></div>`).join('') : '<p class="text-sm text-muted-foreground px-4 py-6 text-center">No tienes notificaciones.</p>'}
       </div>` : '';
     return `<div class="fixed z-40 right-3 flex items-start gap-2" style="top:calc(.75rem + env(safe-area-inset-top,0px))">
       ${PF.bellOpen ? '<div data-pf="bell-close" class="fixed inset-0"></div>' : ''}
+      <a href="#reels" aria-label="Reels" class="w-11 h-11 rounded-full bg-card border shadow flex items-center justify-center">${ic('film', 'w-5 h-5')}</a>
       <a href="#buscar" aria-label="Buscar personas" class="w-11 h-11 rounded-full bg-card border shadow flex items-center justify-center">${ic('search', 'w-5 h-5')}</a>
       <button data-pf="bell" aria-label="Notificaciones${n ? ' (' + n + ' sin leer)' : ''}" class="relative w-11 h-11 rounded-full bg-card border shadow flex items-center justify-center"><span class="${n ? 'bell-wiggle' : 'inline-flex'}">${ic('bell', 'w-5 h-5')}</span>${n ? '<span class="absolute top-1.5 right-2 w-3 h-3 rounded-full bg-red-500 border-2 border-card"></span>' : ''}</button>
       ${panel}</div>`;
@@ -318,26 +349,39 @@
   };
 
   function openStories(uid) {
-    const me = A().user, now = Date.now();
+    const me = A().user, now = Date.now(), DUR = 6000;
     const list = PF.hist.filter(i => i.uid === uid && i.expira > now).sort((x, y) => x.ms - y.ms);
     if (!list.length) return;
-    let k = 0, timer = null;
+    const seen = seenS();
+    let k = Math.max(0, list.findIndex(i => !seen.includes(i.id)));   // empieza por la primera que no has visto
+    let timer = null, t0 = 0, rest = DUR, held = null;
     const ov = document.createElement('div');
     ov.className = 'fixed inset-0 z-[85] bg-black flex items-center justify-center';
     document.body.appendChild(ov);
     const close = () => { clearTimeout(timer); ov.remove(); upd(); };
-    const next = () => { if (k < list.length - 1) { k++; show(); } else close(); };
+    const arrancar = ms => { clearTimeout(timer); t0 = Date.now(); rest = ms; timer = setTimeout(next, ms); };
+    const pausar = () => { clearTimeout(timer); rest = Math.max(0, rest - (Date.now() - t0)); ov.classList.add('st-paused'); };
+    const seguir = () => { ov.classList.remove('st-paused'); arrancar(rest); };
+    function next() { if (k < list.length - 1) { k++; show(); } else close(); }
     function show() {
-      const i = list[k]; markS(i.id);
-      ov.innerHTML = `<div class="relative w-full max-w-sm h-full flex flex-col bg-black text-white" style="max-height:100dvh">
-        <div class="flex gap-1 px-3" style="padding-top:calc(.75rem + env(safe-area-inset-top,0px))">${list.map((_, n) => `<span class="h-1 flex-1 rounded-full ${n <= k ? 'bg-white' : 'bg-white/30'}"></span>`).join('')}</div>
+      const i = list[k]; markS(i.id); ov.classList.remove('st-paused');
+      const barras = list.map((_, n) => `<span class="h-1 flex-1 rounded-full bg-white/30 overflow-hidden"><i data-bar class="block h-full bg-white" style="${n < k ? 'width:100%' : n === k ? `animation:stbar ${DUR}ms linear forwards` : 'width:0'}"></i></span>`).join('');
+      const credito = i.ref && i.ref.uid ? `<p class="text-xs text-white/80 text-center pb-1">Publicación de ${who(i.ref.uid, i.ref.autor || 'Usuario')}</p>` : '';
+      ov.innerHTML = `<div class="relative w-full max-w-sm h-full flex flex-col bg-black text-white select-none" style="max-height:100dvh">
+        <div class="flex gap-1 px-3" style="padding-top:calc(.75rem + env(safe-area-inset-top,0px))">${barras}</div>
         <div class="flex items-center gap-3 px-3 py-3">${avatar(uid, i.autor, 'w-9 h-9')}<div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">${esc(i.autor)}</p><p class="text-xs text-white/70">${rel(i.ms)}</p></div>${uid === me.uid ? '<button data-s="del" class="text-xs underline mr-3">Eliminar</button>' : ''}<button data-s="x" aria-label="Cerrar" class="text-2xl leading-none px-1">×</button></div>
-        <div class="relative flex-1 min-h-0 flex items-center justify-center"><img src="${safeImg(i.img)}" alt="" class="max-w-full max-h-full object-contain"><button data-s="prev" aria-label="Anterior" class="absolute inset-y-0 left-0 w-1/3"></button><button data-s="next" aria-label="Siguiente" class="absolute inset-y-0 right-0 w-1/3"></button></div>
-        ${i.texto ? `<p class="px-4 py-4 text-sm text-center">${esc(i.texto)}</p>` : '<div class="h-6"></div>'}</div>`;
-      clearTimeout(timer); timer = setTimeout(next, 6000);
+        <div class="relative flex-1 min-h-0 flex items-center justify-center"><img src="${safeImg(i.img)}" alt="" class="max-w-full max-h-full object-contain" draggable="false"><button data-s="prev" aria-label="Anterior" class="absolute inset-y-0 left-0 w-1/3"></button><button data-s="next" aria-label="Siguiente" class="absolute inset-y-0 right-0 w-1/3"></button></div>
+        ${credito}${i.texto ? `<p class="px-4 py-3 text-sm text-center">${esc(i.texto)}</p>` : '<div class="h-6"></div>'}</div>`;
+      arrancar(DUR);
     }
+    // Mantener pulsado = pausa (la barra y el tiempo se detienen); soltar = continúa
+    ov.onpointerdown = e => { if (e.target.closest('[data-s="x"],[data-s="del"],a')) return; held = Date.now(); pausar(); };
+    ov.onpointerup = ov.onpointercancel = () => { if (held === null) return; const largo = Date.now() - held > 250; held = null; if (largo) ov._sk = true; seguir(); };
     ov.onclick = async e => {
-      const b = e.target.closest('[data-s]'); if (!b) return;
+      const b = e.target.closest('[data-s]');
+      if (e.target.closest('a')) { close(); return; }
+      if (!b) return;
+      if (ov._sk) { ov._sk = false; return; }
       const ac = b.dataset.s;
       if (ac === 'x') close();
       else if (ac === 'next') next();
@@ -406,6 +450,122 @@
       PF.sres = r; show();
     }, 350);
   });
+
+  // ── Compartir: repostear o llevar la publicación a tu historia ──
+  const origenDe = i => i.rp ? i.rp : { id: i.id, uid: i.uid, autor: i.autor };
+  function hoja(html) {
+    const ov = document.createElement('div');
+    ov.className = 'fixed inset-0 z-[95] bg-black/70 flex items-end md:items-center justify-center';
+    ov.innerHTML = `<div class="bg-card w-full md:max-w-sm rounded-t-3xl md:rounded-3xl border p-5 space-y-3 max-h-[92vh] overflow-y-auto" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">${html}</div>`;
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function compartirSheet(id) {
+    const o = findPost(id), me = A().user; if (!o) return;
+    const org = origenDe(o), mine = PF.feedItems.find(x => x.rp && x.rp.id === org.id && x.uid === me.uid);
+    const op = (k, ico, t, s) => `<button data-x="${k}" class="w-full flex items-center gap-3 rounded-2xl border px-4 py-3 text-left hover:bg-secondary"><span class="text-xl w-7 text-center">${ico}</span><span><span class="block text-sm font-semibold">${t}</span><span class="block text-xs text-muted-foreground">${s}</span></span></button>`;
+    const ov = hoja(`<h2 class="font-display text-xl">Compartir</h2>${op('repost', '↻', mine ? 'Quitar repost' : 'Repostear', mine ? 'Dejará de verse en el inicio de quienes te siguen' : 'Aparecerá en el inicio de quienes te siguen')}${op('story', '◎', 'Compartir en tu historia', 'Se verá durante 24 horas')}<button data-x="no" class="w-full text-sm py-2 text-muted-foreground">Cancelar</button>`);
+    ov.onclick = async e => {
+      if (e.target === ov) return ov.remove();
+      const x = e.target.closest('[data-x]'); if (!x) return;
+      const k = x.dataset.x;
+      if (k === 'no') return ov.remove();
+      if (k === 'story') { ov.remove(); return historiaDePost(o, org); }
+      if (mine) { ov.remove(); return borrar(mine.id, true); }
+      if (org.uid === me.uid) return say('No puedes repostear tu propia publicación.');
+      ov.remove();
+      const r = await PF.add('post', o.texto, o.img, { rp: org, video: o.video || undefined, poster: o.poster || undefined, sub: o.sub === 'testimonio' ? 'testimonio' : undefined, titulo: o.titulo || undefined });
+      if (r.error) return say(r.error);
+      A().bump(org.id, 'nRep', 1);
+      const og = PF.feedItems.find(y => y.id === org.id); if (og) og.nRep = (og.nRep || 0) + 1;
+      A().notify(org.uid, { tipo: 'repost', post: org.id });
+      say('Reposteado'); upd();
+    };
+  }
+  function textCard(o) {
+    const W = 540, H = 960, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const cx = c.getContext('2d'), g = cx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#5a1f33'); g.addColorStop(1, '#1b1316'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = '#d4a017'; cx.textAlign = 'center'; cx.font = '600 22px serif'; cx.fillText('COMUNIÓN', W / 2, 90);
+    cx.fillStyle = '#fff'; cx.font = '34px serif';
+    const txt = String(o.titulo ? o.titulo + '\n' + o.texto : (o.texto || (o.video ? '🎬 Reel' : ''))).slice(0, 320), lines = [];
+    txt.split('\n').forEach(par => { let l = ''; par.split(' ').forEach(pal => { const t = l ? l + ' ' + pal : pal; if (cx.measureText(t).width > W - 100 && l) { lines.push(l); l = pal; } else l = t; }); lines.push(l); });
+    const max = 14, ls = lines.slice(0, max), y0 = H / 2 - (ls.length * 46) / 2;
+    ls.forEach((l, i) => cx.fillText(l + (i === max - 1 && lines.length > max ? '…' : ''), W / 2, y0 + i * 46));
+    cx.fillStyle = '#e8c872'; cx.font = '22px sans-serif'; cx.fillText('— ' + String(o.autor || '').slice(0, 30), W / 2, H - 110);
+    return c.toDataURL('image/jpeg', .8);
+  }
+  const cargarImg = url => new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = url; setTimeout(() => res(null), 8000); });
+  async function imagenDePost(o) {
+    if (safeImg(o.img)) return o.img;
+    if (o.video && okVideo(o.poster)) {
+      const im = await cargarImg(o.poster);
+      if (im) {
+        try {
+          const c = document.createElement('canvas'); c.width = 540; c.height = 960; const cx = c.getContext('2d');
+          cx.fillStyle = '#000'; cx.fillRect(0, 0, 540, 960);
+          const s = Math.min(540 / im.naturalWidth, 960 / im.naturalHeight);
+          cx.drawImage(im, (540 - im.naturalWidth * s) / 2, (960 - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s);
+          return c.toDataURL('image/jpeg', .8);
+        } catch (e) { /* sin permiso CORS: se usa la tarjeta de texto */ }
+      }
+    }
+    return textCard(o);
+  }
+  async function historiaDePost(o, org) {
+    const img = await imagenDePost(o);
+    const ov = hoja(`<h2 class="font-display text-xl">Compartir en tu historia</h2><img src="${img}" alt="" class="mx-auto rounded-2xl" style="max-height:40vh"><input id="hs-t" maxlength="120" placeholder="Añade un comentario (opcional)" class="w-full h-11 rounded-xl border bg-transparent px-3 text-sm"><p id="hs-e" class="text-xs text-red-500 min-h-[1rem]"></p><div class="flex justify-end gap-2"><button data-x="no" class="rounded-full border px-5 py-2 text-sm font-medium">Cancelar</button><button data-x="ok" class="rounded-full bg-primary text-primary-foreground px-5 py-2 text-sm font-semibold">Compartir ahora</button></div>`);
+    ov.onclick = async e => {
+      if (e.target === ov) return ov.remove();
+      const x = e.target.closest('[data-x]'); if (!x) return;
+      if (x.dataset.x === 'no') return ov.remove();
+      x.disabled = true; x.textContent = 'Compartiendo…';
+      const r = await PF.add('historia', ov.querySelector('#hs-t').value.trim(), img, { ref: org });
+      if (r.error) { ov.querySelector('#hs-e').textContent = r.error; x.disabled = false; x.textContent = 'Compartir ahora'; return; }
+      ov.remove(); say('Publicación compartida en tu historia');
+    };
+  }
+
+  // ── Comentarios en hoja (se usa desde Reels) ──
+  async function commentsSheet(id) {
+    if (!findPost(id)) return;
+    const ov = hoja(`<div class="flex items-center justify-between"><h2 class="font-display text-xl">Comentarios</h2><button data-x="no" class="text-sm font-semibold">Cerrar</button></div><div id="cs-l" class="space-y-2 max-h-[45vh] overflow-y-auto"></div><div class="flex gap-2"><input id="cs-i" maxlength="300" placeholder="Escribe un comentario…" class="flex-1 h-10 rounded-md border bg-transparent px-3 text-sm"><button data-x="send" class="rounded-full bg-primary text-primary-foreground px-4 text-sm font-semibold">Enviar</button></div>`);
+    const pintar = () => { const cm = PF.cm[id]; ov.querySelector('#cs-l').innerHTML = cm === undefined ? '<p class="text-sm text-muted-foreground">Cargando…</p>' : cm.length ? cm.map(c => `<p class="text-sm">${who(c.uid, c.autor)} · ${esc(c.texto)}</p>`).join('') : '<p class="text-sm text-muted-foreground">Aún no hay comentarios.</p>'; };
+    const enviar = async () => {
+      const inp = ov.querySelector('#cs-i'), t = inp.value.trim(); if (!t) return;
+      inp.disabled = true; const r = await postComment(id, t); inp.disabled = false;
+      if (r.error) return say(r.error);
+      inp.value = ''; pintar(); upd();
+    };
+    ov.onclick = e => { if (e.target === ov || (e.target.closest('[data-x]') || {}).dataset?.x === 'no' || e.target.closest('a')) return ov.remove(); if (e.target.closest('[data-x="send"]')) enviar(); };
+    ov.querySelector('#cs-i').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); enviar(); } };
+    pintar();
+    if (!PF.cm[id]) { const r = await A().comments(id); PF.cm[id] = r.items || []; pintar(); }
+  }
+
+  // ── Reels: videos de la comunidad en scroll vertical ──
+  PF.reelsView = () => {
+    const me = (A() || {}).user;
+    const wrap = body => `<div class="flex-1 min-w-0 flex justify-center"><div class="w-full max-w-md px-4 py-6 lg:py-10 pb-24 lg:pb-10">${body}</div></div>`;
+    const titulo = `<div class="flex items-center justify-between mb-4"><h1 class="font-display text-3xl">Reels</h1><button data-pf="nuevo-reel" class="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-semibold">${ic('film')} Subir reel</button></div>`;
+    if (!me) return wrap('<div class="text-center mt-10"><p class="text-sm text-muted-foreground mb-4">Inicia sesión para ver los reels.</p><a href="login.html?next=index.html" class="inline-flex items-center rounded-full bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold">Iniciar sesión</a></div>');
+    if (!PF.fLoaded) return wrap(titulo + '<p class="text-sm text-muted-foreground">Cargando reels…</p>');
+    const list = PF.feedItems.filter(i => i.video && !i.rp && okVideo(i.video));
+    if (!list.length) return wrap(titulo + '<p class="text-sm text-muted-foreground">Aún no hay reels. ¡Sube el primero!</p>');
+    const card = o => {
+      const liked = (o.likes || []).includes(me.uid), id = esc(o.id);
+      const bt = (k, ico, n) => `<button data-pf="${k}" data-id="${id}" class="flex flex-col items-center gap-0.5 text-xs"><span class="text-2xl leading-none">${ico}</span>${n}</button>`;
+      return `<section class="snap-start relative rounded-2xl overflow-hidden bg-black text-white" style="height:min(78vh,760px)">
+        <video data-auto muted loop playsinline preload="metadata" poster="${esc(thumbSrc(o))}" src="${esc(o.video)}" class="absolute inset-0 w-full h-full object-contain"></video>
+        <div class="absolute inset-x-0 bottom-0 p-4 pr-20 bg-gradient-to-t from-black/80 to-transparent"><div class="flex items-center gap-2">${avatar(o.uid, o.autor, 'w-9 h-9')}<span class="text-sm">${who(o.uid, o.autor)}</span></div>${o.texto ? `<p class="text-sm mt-2 whitespace-pre-wrap">${esc(o.texto)}</p>` : ''}</div>
+        <div class="absolute right-3 bottom-6 flex flex-col items-center gap-5">${bt('like', liked ? '❤️' : '🤍', (o.likes || []).length)}${bt('sheetc', '💬', o.nCom || 0)}${bt('compartir', '↗️', nRepDe(o) || 'Enviar')}<button data-pf="mute" aria-label="Activar o quitar el sonido" class="text-xl">🔇</button></div></section>`;
+    };
+    return wrap(titulo + `<div id="reels" class="overflow-y-auto snap-y snap-mandatory space-y-3 rounded-2xl" style="height:min(78vh,760px)">${list.map(card).join('')}</div>`);
+  };
+
+  // Los videos se reproducen solos (sin sonido) cuando están a la vista y se pausan al salir
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && e.intersectionRatio >= .6) v.play().catch(() => {}); else v.pause(); }), { threshold: [0, .6, 1] }) : null;
+  if (io && 'MutationObserver' in window) new MutationObserver(() => document.querySelectorAll('video[data-auto]:not([data-obs])').forEach(v => { v.dataset.obs = '1'; io.observe(v); })).observe(document.body, { childList: true, subtree: true });
 
   // ── Selector de imagen (galería del celular o archivos del PC) ──
   let inp = null;
@@ -489,9 +649,10 @@
   // ── Visor de publicaciones e historias ──
   function viewer(id) {
     const i = PF.items.find(x => x.id === id) || (PF.vu && PF.vu.items.find(x => x.id === id)) || PF.feedItems.find(x => x.id === id); if (!i) return;
+    const vid = i.video && okVideo(i.video);
     const ov = document.createElement('div');
     ov.className = 'fixed inset-0 z-[80] bg-black/85 flex items-center justify-center p-4';
-    ov.innerHTML = `<div class="bg-card rounded-2xl border w-full max-w-sm overflow-hidden max-h-[94vh] overflow-y-auto">${i.img ? `<img src="${safeImg(i.img)}" alt="" class="w-full block">` : ''}<div class="p-4">${i.texto ? `<p class="text-sm">${esc(i.texto)}</p>` : ''}<div class="flex items-center justify-between mt-3"><span class="text-xs text-muted-foreground">${fecha(i.ms)}</span><span class="flex gap-4">${i.uid === A().user.uid ? '<button data-x="del" class="text-xs text-muted-foreground underline">Eliminar</button>' : ''}<button data-x="no" class="text-xs font-semibold">Cerrar</button></span></div></div></div>`;
+    ov.innerHTML = `<div class="bg-card rounded-2xl border w-full max-w-sm overflow-hidden max-h-[94vh] overflow-y-auto">${vid ? `<video src="${esc(i.video)}" poster="${esc(thumbSrc(i))}" controls autoplay playsinline loop class="w-full block bg-black"></video>` : (i.img ? `<img src="${safeImg(i.img)}" alt="" class="w-full block">` : '')}<div class="p-4">${i.texto ? `<p class="text-sm">${esc(i.texto)}</p>` : ''}<div class="flex items-center justify-between mt-3"><span class="text-xs text-muted-foreground">${fecha(i.ms)}</span><span class="flex gap-4">${i.uid === A().user.uid ? '<button data-x="del" class="text-xs text-muted-foreground underline">Eliminar</button>' : ''}<button data-x="no" class="text-xs font-semibold">Cerrar</button></span></div></div></div>`;
     document.body.appendChild(ov);
     ov.onclick = async e => {
       const x = e.target.closest('[data-x]');
@@ -499,32 +660,41 @@
       else if (x || e.target === ov) ov.remove();
     };
   }
-  async function borrar(id) {
+  async function borrar(id, quiet) {
+    const it = PF.feedItems.find(x => x.id === id) || PF.items.find(x => x.id === id);
     const r = await A().remove(id);
     if (r.error) return say(r.error);
+    if (it && it.rp) {   // al quitar un repost se resta del contador de la original
+      A().bump(it.rp.id, 'nRep', -1);
+      const og = PF.feedItems.find(x => x.id === it.rp.id); if (og) og.nRep = Math.max(0, (og.nRep || 0) - 1);
+    }
     PF.items = PF.items.filter(x => x.id !== id);
     PF.feedItems = PF.feedItems.filter(x => x.id !== id);
     PF.wall = PF.wall.filter(x => x.id !== id);
     PF.hist = PF.hist.filter(x => x.id !== id);
-    upd(); say('Eliminado');
+    upd(); if (!quiet) say('Eliminado');
   }
   const findPost = id => PF.feedItems.find(x => x.id === id);
 
+  // Publica un comentario, avisa a quien corresponde y guarda los dos primeros en la publicación
+  async function postComment(id, txt) {
+    const a = A(), it = findPost(id), yo = a.user.uid, antes = it ? (it.nCom || 0) : 0;
+    const r = await a.comment(id, txt, antes < 2);
+    if (r.error) return r;
+    const hecho = new Set([yo]), previos = [...new Set((PF.cm[id] || []).map(c => c.uid))];
+    if (it && it.uid && !hecho.has(it.uid)) { a.notify(it.uid, { tipo: 'comment', post: id }); hecho.add(it.uid); }
+    previos.forEach(u => { if (u && !hecho.has(u)) { a.notify(u, { tipo: 'reply', post: id }); hecho.add(u); } });
+    (PF.cm[id] = PF.cm[id] || []).push(r.item);
+    if (it) { it.nCom = antes + 1; if (antes < 2) it.cm2 = [...(it.cm2 || []), r.item].slice(0, 2); }
+    return r;
+  }
   async function enviarComentario(id) {
     const inp = [...document.querySelectorAll('[data-cin]')].find(x => x.dataset.cin === id);
     const txt = inp ? inp.value.trim() : '';
     if (!txt) return;
     inp.disabled = true;
-    const r = await A().comment(id, txt);
+    const r = await postComment(id, txt);
     if (r.error) { say(r.error); inp.disabled = false; return; }
-    {
-      const it0 = findPost(id), yo = A().user.uid, hecho = new Set([yo]);
-      const previos = [...new Set((PF.cm[id] || []).map(c => c.uid))];
-      if (it0 && it0.uid && !hecho.has(it0.uid)) { A().notify(it0.uid, { tipo: 'comment', post: id }); hecho.add(it0.uid); }
-      previos.forEach(u => { if (u && !hecho.has(u)) { A().notify(u, { tipo: 'reply', post: id }); hecho.add(u); } });
-    }
-    (PF.cm[id] = PF.cm[id] || []).push(r.item);
-    const it = findPost(id); if (it) it.nCom = (it.nCom || 0) + 1;
     upd();
   }
 
@@ -540,8 +710,8 @@
     else if (k === 'nuevo-historia') { if (window.CP) CP.open('historia'); else pick('historia'); }
     else if (k === 'ver') viewer(id);
     else if (k === 'borrar') { if (confirm('¿Quitar esto de la comunidad? Dejará de verse para todos y no se puede deshacer.')) borrar(id); }
-    else if (k === 'refrescar') { PF.fLoaded = false; upd(); PF.loadCommunity(); }
-    else if (k === 'mas') { PF.shown += 10; upd(); PF.loadUsers(PF.feedItems.slice(0, PF.shown).map(i => i.uid)); }
+    else if (k === 'refrescar') { PF.fLoaded = false; PF.tried = new Set(); upd(); PF.loadCommunity(); }
+    else if (k === 'mas') { PF.shown += 10; upd(); PF.loadUsers(PF.feedItems.slice(0, PF.shown).map(i => i.uid)); PF.backfill(PF.feedItems.slice(0, PF.shown)); }
     else if (k === 'like') {
       const it = findPost(id), uid = A().user.uid; if (!it) return;
       const had = (it.likes || []).includes(uid);
@@ -556,10 +726,11 @@
     }
     else if (k === 'comentar') enviarComentario(id);
     else if (k === 'borrar-c') {
-      const r = await A().removeComment(id, t.dataset.c);
+      const cobj = (PF.cm[id] || []).find(x => x.id === t.dataset.c);
+      const r = await A().removeComment(id, t.dataset.c, cobj);
       if (r.error) return say(r.error);
       PF.cm[id] = (PF.cm[id] || []).filter(x => x.id !== t.dataset.c);
-      const it = findPost(id); if (it) it.nCom = Math.max(0, (it.nCom || 0) - 1);
+      const it = findPost(id); if (it) { it.nCom = Math.max(0, (it.nCom || 0) - 1); it.cm2 = (it.cm2 || []).filter(c => c.id !== t.dataset.c); }
       upd();
     }
     else if (k === 'irperfil') { if (PF.bellOpen) closeBell(); }
@@ -585,6 +756,13 @@
       upd();
       const r = await A().follow(vu.uid, nombre, on);
       if (r.error) { vu.seg = antes[0]; PF.fol.sig = antes[1]; upd(); say(r.error); }
+    }
+    else if (k === 'nuevo-reel') { if (window.CP) CP.open('reel'); }
+    else if (k === 'compartir') compartirSheet(id);
+    else if (k === 'sheetc') commentsSheet(id);
+    else if (k === 'mute') {
+      const caja = t.closest('section') || t.closest('div'), v = caja && caja.querySelector('video'); if (!v) return;
+      v.muted = !v.muted; t.textContent = v.muted ? '🔇' : '🔊';
     }
     else if (k === 'editar') editProfile();
     else if (k === 'story') openStories(t.dataset.uid);
