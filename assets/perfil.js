@@ -174,16 +174,19 @@
 
   // ── Tarjeta de publicación del inicio ──
   const mediaHtml = o => {
+    const big = PF.pop && PF.pop.id === o.id && PF.pop.big ? '<span class="cp-big">❤️</span>' : '';
     if (o.video && okVideo(o.video)) {
-      return `<div class="relative bg-black"><video data-auto muted loop playsinline preload="metadata" poster="${esc(thumbSrc(o))}" src="${esc(o.video)}" class="w-full max-h-[80vh] mx-auto block"></video><button data-pf="mute" aria-label="Activar o quitar el sonido" class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white text-base">🔇</button></div>`;
+      return `<div class="relative bg-black" data-dbl="${esc(o.id)}" style="touch-action:manipulation"><video data-auto muted loop playsinline preload="metadata" poster="${esc(thumbSrc(o))}" src="${esc(o.video)}" class="w-full max-h-[80vh] mx-auto block"></video><button data-pf="mute" aria-label="Activar o quitar el sonido" class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white text-base">🔇</button>${big}</div>`;
     }
-    return o.img ? `<img src="${safeImg(o.img)}" alt="" class="w-full block">` : '';
+    return o.img ? `<div class="relative" data-dbl="${esc(o.id)}" style="touch-action:manipulation"><img src="${safeImg(o.img)}" alt="" class="w-full block">${big}</div>` : '';
   };
+  // Chispas de corazones alrededor del botón al dar me gusta
+  const chispas = () => [[-18, -22], [0, -28], [18, -22], [-24, -6], [24, -6], [0, -14]].map(([x, y], n) => `<span class="cp-spark" style="--dx:${x}px;--dy:${y}px;animation-delay:${n * 25}ms">❤️</span>`).join('');
   const nRepDe = i => ((i.rp ? (PF.feedItems.find(x => x.id === i.rp.id) || {}).nRep : i.nRep) || 0);
   const cardHtml = i => {
     const u = A().user, likes = i.likes || [], liked = likes.includes(u.uid), open = PF.open.has(i.id), cm = PF.cm[i.id], id = esc(i.id);
     const au = i.rp ? i.rp : { uid: i.uid, autor: i.autor };
-    const prev = (i.cm2 || []).slice(0, 2);
+    const prev = (i.cm2 || []).slice(0, 2), pop = !!(PF.pop && PF.pop.id === i.id);
     return `<article class="bg-card rounded-2xl border overflow-hidden">
       ${i.rp ? `<p class="px-4 pt-3 text-xs text-muted-foreground">↻ ${who(i.uid, i.autor)} repostó</p>` : ''}
       <div class="flex items-center gap-3 p-4">${avatar(au.uid, au.autor, 'w-10 h-10')}<div class="flex-1 min-w-0"><p class="text-sm truncate">${who(au.uid, au.autor)}</p>${i.sub === 'testimonio' ? '<span class="inline-block mt-0.5 text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700" style="box-shadow:0 0 9px rgba(45,212,191,.55)">Testimonio</span>' : ''}${i.video ? '<span class="inline-block mt-0.5 text-xs px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">Reel</span>' : ''}<p class="text-xs text-muted-foreground">${fecha(i.ms)}</p></div>${i.uid === u.uid ? `<button data-pf="borrar" data-id="${id}" class="text-xs text-muted-foreground underline">Eliminar</button>` : ''}</div>
@@ -191,7 +194,7 @@
       ${i.titulo ? `<h3 class="font-display text-xl px-4 pt-3 leading-snug">${esc(i.titulo)}</h3>` : ''}
       ${i.texto ? `<p class="px-4 pt-3 text-base leading-relaxed whitespace-pre-wrap">${esc(i.texto)}</p>` : ''}
       <div class="flex items-center gap-5 px-4 py-3">
-        <button data-pf="like" data-id="${id}" aria-pressed="${liked}" class="inline-flex items-center gap-1.5 text-sm ${liked ? 'text-primary font-semibold' : 'text-muted-foreground'}">${ic('heart', liked ? 'w-5 h-5 fill-current' : 'w-5 h-5')} ${likes.length}</button>
+        <button data-pf="like" data-id="${id}" aria-pressed="${liked}" class="relative inline-flex items-center gap-1.5 text-sm ${liked ? 'text-primary font-semibold' : 'text-muted-foreground'}">${ic('heart', (liked ? 'w-5 h-5 fill-current' : 'w-5 h-5') + (pop ? ' cp-pop' : ''))} ${likes.length}${pop ? chispas() : ''}</button>
         <button data-pf="coment" data-id="${id}" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">${ic('message-circle', 'w-5 h-5')} ${i.nCom || 0}</button>
         <button data-pf="compartir" data-id="${id}" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground" aria-label="Compartir">${ic('repeat-2', 'w-5 h-5')} ${nRepDe(i) || ''}</button>
       </div>
@@ -554,11 +557,13 @@
     if (!list.length) return wrap(titulo + '<p class="text-sm text-muted-foreground">Aún no hay reels. ¡Sube el primero!</p>');
     const card = o => {
       const liked = (o.likes || []).includes(me.uid), id = esc(o.id);
+      const pop = !!(PF.pop && PF.pop.id === o.id), big = pop && PF.pop.big ? '<span class="cp-big">❤️</span>' : '';
+      const like = `<button data-pf="like" data-id="${id}" class="relative flex flex-col items-center gap-0.5 text-xs"><span class="text-2xl leading-none ${pop ? 'cp-pop' : ''}">${liked ? '❤️' : '🤍'}</span>${(o.likes || []).length}${pop ? chispas() : ''}</button>`;
       const bt = (k, ico, n) => `<button data-pf="${k}" data-id="${id}" class="flex flex-col items-center gap-0.5 text-xs"><span class="text-2xl leading-none">${ico}</span>${n}</button>`;
-      return `<section class="snap-start relative rounded-2xl overflow-hidden bg-black text-white" style="height:min(78vh,760px)">
+      return `<section class="snap-start relative rounded-2xl overflow-hidden bg-black text-white" data-dbl="${id}" style="height:min(78vh,760px);touch-action:manipulation">
         <video data-auto muted loop playsinline preload="metadata" poster="${esc(thumbSrc(o))}" src="${esc(o.video)}" class="absolute inset-0 w-full h-full object-contain"></video>
         <div class="absolute inset-x-0 bottom-0 p-4 pr-20 bg-gradient-to-t from-black/80 to-transparent"><div class="flex items-center gap-2">${avatar(o.uid, o.autor, 'w-9 h-9')}<span class="text-sm">${who(o.uid, o.autor)}</span></div>${o.texto ? `<p class="text-sm mt-2 whitespace-pre-wrap">${esc(o.texto)}</p>` : ''}</div>
-        <div class="absolute right-3 bottom-6 flex flex-col items-center gap-5">${bt('like', liked ? '❤️' : '🤍', (o.likes || []).length)}${bt('sheetc', '💬', o.nCom || 0)}${bt('compartir', '↗️', nRepDe(o) || 'Enviar')}<button data-pf="mute" aria-label="Activar o quitar el sonido" class="text-xl">🔇</button></div></section>`;
+        <div class="absolute right-3 bottom-6 flex flex-col items-center gap-5">${like}${bt('sheetc', '💬', o.nCom || 0)}${bt('compartir', '↗️', nRepDe(o) || 'Enviar')}<button data-pf="mute" aria-label="Activar o quitar el sonido" class="text-xl">🔇</button></div>${big}</section>`;
     };
     return wrap(titulo + `<div id="reels" class="overflow-y-auto snap-y snap-mandatory space-y-3 rounded-2xl" style="height:min(78vh,760px)">${list.map(card).join('')}</div>`);
   };
@@ -702,6 +707,26 @@
     if (e.key === 'Enter' && e.target.dataset && e.target.dataset.cin) { e.preventDefault(); enviarComentario(e.target.dataset.cin); }
   });
 
+  // Me gusta con animación: el corazón "late" y, con doble toque en la foto o el video, aparece un corazón grande
+  async function darLike(id, doble) {
+    const it = findPost(id), uid = A().user.uid; if (!it) return;
+    const had = (it.likes || []).includes(uid);
+    if (had && doble) { PF.pop = { id, big: true }; upd(); PF.pop = null; return; }   // ya te gustaba: solo la animación
+    it.likes = had ? it.likes.filter(x => x !== uid) : [...(it.likes || []), uid];
+    if (!had) PF.pop = { id, big: !!doble };
+    upd(); PF.pop = null;
+    const r = await A().like(id, !had);
+    if (r.error) { it.likes = had ? [...it.likes, uid] : it.likes.filter(x => x !== uid); upd(); say(r.error); }
+  }
+  let ultimoToque = { t: 0, id: '' };
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-dbl]');
+    if (!m || e.target.closest('button,a,input,textarea') || !A() || !A().user) return;
+    const ahora = Date.now(), id = m.dataset.dbl;
+    if (ultimoToque.id === id && ahora - ultimoToque.t < 320) { ultimoToque = { t: 0, id: '' }; darLike(id, true); }
+    else ultimoToque = { t: ahora, id };
+  });
+
   document.addEventListener('click', async e => {
     const t = e.target.closest('[data-pf]'); if (!t) return;
     const k = t.dataset.pf, id = t.dataset.id;
@@ -712,13 +737,7 @@
     else if (k === 'borrar') { if (confirm('¿Quitar esto de la comunidad? Dejará de verse para todos y no se puede deshacer.')) borrar(id); }
     else if (k === 'refrescar') { PF.fLoaded = false; PF.tried = new Set(); upd(); PF.loadCommunity(); }
     else if (k === 'mas') { PF.shown += 10; upd(); PF.loadUsers(PF.feedItems.slice(0, PF.shown).map(i => i.uid)); PF.backfill(PF.feedItems.slice(0, PF.shown)); }
-    else if (k === 'like') {
-      const it = findPost(id), uid = A().user.uid; if (!it) return;
-      const had = (it.likes || []).includes(uid);
-      it.likes = had ? it.likes.filter(x => x !== uid) : [...(it.likes || []), uid]; upd();
-      const r = await A().like(id, !had);
-      if (r.error) { it.likes = had ? [...it.likes, uid] : it.likes.filter(x => x !== uid); upd(); say(r.error); }
-    }
+    else if (k === 'like') darLike(id, false);
     else if (k === 'coment') {
       if (PF.open.has(id)) { PF.open.delete(id); return upd(); }
       PF.open.add(id); upd();

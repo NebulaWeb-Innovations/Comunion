@@ -218,7 +218,7 @@
 
       function render() {
         const edit = st.step === 'edit', back = edit && K.media !== 'none';
-        const left = K.media !== 'none' ? mediaLeft() : kind === 'intencion' ? prayerLeft() : rosaryLeft();
+        const left = !edit ? '' : K.media !== 'none' ? mediaLeft() : kind === 'intencion' ? prayerLeft() : rosaryLeft();
         ov.innerHTML = `<div class="cp-card relative w-full md:max-w-4xl h-[100dvh] md:h-[min(90vh,700px)] bg-card md:rounded-3xl border overflow-hidden flex flex-col">
           <div style="height:2px;background:linear-gradient(90deg,transparent,${K.hue},transparent)"></div>
           <header class="flex items-center justify-between px-3 shrink-0" style="height:calc(3.5rem + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)">

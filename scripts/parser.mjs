@@ -15,11 +15,7 @@ const TITULOS = [
 ];
 const FIN_LECTURA = /^palabra de dios\b/;
 const FIN_EVANGELIO = /^(palabra del senor|te alabamos,? senor|gloria a ti,? senor)/;
-<<<<<<< HEAD
-const PIE = /^(compartir|oracion|oraciones|comentario|reflexion|el pensamiento|pensamiento del dia|santo del dia|fiestas liturgicas|otros eventos|inscribete|su contribucion|vatican news|actividad del papa|nuestra fe|informaciones utiles|copyright|calendario|siguiente|anterior)\b/;
-=======
 const PIE = /^(las palabras de los papas|palabras de los papas|compartir|oracion|oraciones|comentario|reflexion|el pensamiento|pensamiento del dia|santo del dia|fiestas liturgicas|otros eventos|inscribete|su contribucion|vatican news|actividad del papa|nuestra fe|informaciones utiles|copyright|calendario|siguiente|anterior)\b/;
->>>>>>> 74a6958 (Videos tipo reels instagram y cambios)
 const INTRO = /^(lectura (del|de la|de los|de)\b|del santo evangelio|lectura del santo evangelio|comienzo del santo evangelio|santo evangelio)/;
 const NUM = /(\d{1,3}\s*[,:]\s*\d{1,3}[a-z]?(?:\s*[-–.,;]\s*\d{1,3}[a-z]?)*)/;
 const LIBRO = /((?:[1-3]\s?)?\p{Lu}\p{L}+(?:\s(?:de|del|los|las|la)\s\p{Lu}\p{L}+)?)\s*$/u;
@@ -64,10 +60,6 @@ function cortar(lines, fin) {
   return out;
 }
 
-<<<<<<< HEAD
-function armar(rotulo, cuerpo, fin) {
-  const lines = cortar([...(rotulo ? [rotulo] : []), ...cuerpo], fin);
-=======
 const ROTULO = /^(del dia|primera lectura|lectura del dia|evangelio del dia|evangelio|lectura)$/;
 function unirVersos(lines) {
   const out = [];
@@ -81,7 +73,6 @@ function unirVersos(lines) {
 function armar(rotulo, cuerpo, fin) {
   let lines = cortar([...(rotulo ? [rotulo] : []), ...cuerpo], fin);
   lines = lines.filter((l, i) => i >= 6 || !ROTULO.test(sinAcentos(l)));
->>>>>>> 74a6958 (Videos tipo reels instagram y cambios)
   const c = buscarCita(lines.slice(0, 4));
   let titulo = '';
   const iIntro = lines.findIndex((l, i) => i < 4 && INTRO.test(sinAcentos(l)));
@@ -90,11 +81,7 @@ function armar(rotulo, cuerpo, fin) {
     if (c && c.linea === titulo) titulo = titulo.replace(c.num, '').replace(/[\s.,:;]+$/, '').trim() || titulo;
     lines.splice(iIntro, 1);
   } else if (c) { const j = lines.indexOf(c.linea); if (j >= 0 && j < 2 && c.linea.length < 60) lines.splice(j, 1); }
-<<<<<<< HEAD
-  return { titulo: titulo.replace(/\s*[:.]\s*$/, ''), cita: c ? c.cita : '', lines };
-=======
   return { titulo: titulo.replace(/\s*[:.]\s*$/, ''), cita: c ? c.cita : '', lines: unirVersos(lines) };
->>>>>>> 74a6958 (Videos tipo reels instagram y cambios)
 }
 
 export function parsearLecturas(texto) {

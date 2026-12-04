@@ -2,9 +2,12 @@ name: Lecturas del día
 
 on:
   schedule:
-    - cron: '5 5 * * *'
-    - cron: '35 6 * * *'
-  workflow_dispatch:
+    # Hora de Colombia = UTC-5 (GitHub usa UTC: suma 5 horas). Formato: minuto hora * * *
+    - cron: '5 5 * * *'     # 12:05 a. m.  (principal)
+    - cron: '35 6 * * *'    # 1:35 a. m.   (respaldo si GitHub retrasa la primera)
+    - cron: '0 9 * * *'     # 4:00 a. m.   (por si la fuente publica tarde)
+    - cron: '0 11 * * *'    # 6:00 a. m.   (último intento de la madrugada)
+  workflow_dispatch:        # también se puede lanzar a mano desde la pestaña Actions
 
 permissions:
   contents: write
@@ -20,15 +23,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - name: Instalar navegador
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
+
       - name: Leer lecturas del Ordo
         run: node scripts/actualizar-lecturas.mjs
+
       - name: Guardar diagnóstico si falla
         if: failure()
         uses: actions/upload-artifact@v4
@@ -36,6 +43,7 @@ jobs:
           name: diagnostico-lecturas
           path: debug/
           if-no-files-found: ignore
+
       - name: Publicar cambios
         run: |
           git config user.name "comunion-bot"
@@ -45,6 +53,7 @@ jobs:
           git commit -m "Lecturas del día $(TZ=America/Bogota date +%F)"
           git pull --rebase origin "${{ github.ref_name }}"
           git push
+
       - name: Pedir reconstrucción de GitHub Pages
         continue-on-error: true
         env:

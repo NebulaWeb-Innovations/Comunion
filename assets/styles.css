@@ -84,3 +84,12 @@ body{background:hsl(var(--background));color:hsl(var(--foreground));font-family:
 /* Reels: scroll vertical tipo Instagram */
 #reels{scrollbar-width:none}
 #reels::-webkit-scrollbar{display:none}
+
+/* Corazón: latido al dar me gusta y corazón grande con doble toque */
+@keyframes cpheart{0%{transform:scale(1)}25%{transform:scale(1.6)}50%{transform:scale(.9)}75%{transform:scale(1.25)}100%{transform:scale(1)}}
+.cp-pop{display:inline-block;transform-origin:center;transform-box:fill-box;animation:cpheart .6s ease-out;color:#ef4444}
+@keyframes cpbig{0%{transform:translate(-50%,-50%) scale(0);opacity:0}15%{transform:translate(-50%,-50%) scale(1.25);opacity:1}35%{transform:translate(-50%,-50%) scale(.95)}70%{transform:translate(-50%,-55%) scale(1.05);opacity:1}100%{transform:translate(-50%,-75%) scale(1.1);opacity:0}}
+.cp-big{position:absolute;left:50%;top:50%;font-size:5.5rem;line-height:1;pointer-events:none;animation:cpbig .9s ease-out forwards;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+@keyframes cpspark{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3);opacity:0}}
+.cp-spark{position:absolute;left:12px;top:12px;font-size:.7rem;line-height:1;pointer-events:none;animation:cpspark .7s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.cp-pop,.cp-big,.cp-spark{animation:none}}
