@@ -2,7 +2,7 @@ name: Lecturas de la semana
 
 on:
   schedule:
-    # 03:00 UTC = 10:00 p. m. hora Colombia (baja congestión en GitHub, deja todo listo antes de medianoche)
+    # 03:00 UTC = 10:00 p. m. hora Colombia (deja todo listo antes de medianoche)
     - cron: '0 3 * * *'
     # 09:00 UTC = 4:00 a. m. hora Colombia (respaldo automático)
     - cron: '0 9 * * *'
@@ -21,23 +21,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
 
-      - name: Descargar lecturas de la semana
+      - name: Descargar lecturas, santo y tiempos
         run: node scripts/actualizar-lecturas.mjs
 
       - name: Publicar cambios
         run: |
           git config user.name "comunion-bot"
           git config user.email "comunion-bot@users.noreply.github.com"
-          git add data/lecturas.json
+          git add data/lecturas.json data/santo.json data/tiempos.json
           if git diff --cached --quiet; then echo "Sin cambios que publicar"; exit 0; fi
-          git commit -m "Lecturas semanales $(TZ=America/Bogota date +%F)"
-          git pull --rebase origin "${{ github.ref_name }}"
+          git commit -m "chore: actualizar lecturas, santo y tiempos $(TZ=America/Bogota date +%F)"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
           git push
 
       - name: Pedir reconstrucción de GitHub Pages
