@@ -1,1 +1,203 @@
-
+{
+  "fechaTexto": "viernes, 18 de diciembre de 2026",
+  "fecha": "2026-12-18",
+  "fechaCorta": "18 de diciembre",
+  "esDomingo": false,
+  "novena": {
+    "activa": true,
+    "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 3 DE 9",
+    "fechaCorta": "18 de diciembre",
+    "dia": 3,
+    "titulo": "Día 3 · La obediencia de José",
+    "descripcion": "Aprendemos de San José a confiar en los planes de Dios incluso en el silencio."
+  },
+  "adviento": {
+    "activo": true,
+    "esDomingoAdviento": false,
+    "fechaCorta": "18 de diciembre",
+    "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (18 dic.)",
+    "semana": 3,
+    "etiqueta": "TIEMPO DE ADVIENTO · 3.ª SEMANA",
+    "titulo": "Tercer Domingo de Adviento (Gaudete)",
+    "subtitulo": "Vela rosada: La Alegría del Señor cercano",
+    "descripcion": "Domingo de Gaudete: encendemos la vela rosada porque el nacimiento de Jesús está cerca."
+  },
+  "actualizado": "2026-12-18T23:50:52.359Z",
+  "dias": {
+    "2026-12-18": {
+      "fechaTexto": "viernes, 18 de diciembre de 2026",
+      "fecha": "2026-12-18",
+      "fechaCorta": "18 de diciembre",
+      "esDomingo": false,
+      "novena": {
+        "activa": true,
+        "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 3 DE 9",
+        "fechaCorta": "18 de diciembre",
+        "dia": 3,
+        "titulo": "Día 3 · La obediencia de José",
+        "descripcion": "Aprendemos de San José a confiar en los planes de Dios incluso en el silencio."
+      },
+      "adviento": {
+        "activo": true,
+        "esDomingoAdviento": false,
+        "fechaCorta": "18 de diciembre",
+        "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (18 dic.)",
+        "semana": 3,
+        "etiqueta": "TIEMPO DE ADVIENTO · 3.ª SEMANA",
+        "titulo": "Tercer Domingo de Adviento (Gaudete)",
+        "subtitulo": "Vela rosada: La Alegría del Señor cercano",
+        "descripcion": "Domingo de Gaudete: encendemos la vela rosada porque el nacimiento de Jesús está cerca."
+      }
+    },
+    "2026-12-19": {
+      "fechaTexto": "sábado, 19 de diciembre de 2026",
+      "fecha": "2026-12-19",
+      "fechaCorta": "19 de diciembre",
+      "esDomingo": false,
+      "novena": {
+        "activa": true,
+        "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 4 DE 9",
+        "fechaCorta": "19 de diciembre",
+        "dia": 4,
+        "titulo": "Día 4 · El camino hacia Belén",
+        "descripcion": "Acompañamos a María y a José en su peregrinar llenos de fe."
+      },
+      "adviento": {
+        "activo": true,
+        "esDomingoAdviento": false,
+        "fechaCorta": "19 de diciembre",
+        "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (19 dic.)",
+        "semana": 3,
+        "etiqueta": "TIEMPO DE ADVIENTO · 3.ª SEMANA",
+        "titulo": "Tercer Domingo de Adviento (Gaudete)",
+        "subtitulo": "Vela rosada: La Alegría del Señor cercano",
+        "descripcion": "Domingo de Gaudete: encendemos la vela rosada porque el nacimiento de Jesús está cerca."
+      }
+    },
+    "2026-12-20": {
+      "fechaTexto": "domingo, 20 de diciembre de 2026",
+      "fecha": "2026-12-20",
+      "fechaCorta": "20 de diciembre",
+      "esDomingo": true,
+      "novena": {
+        "activa": true,
+        "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 5 DE 9",
+        "fechaCorta": "20 de diciembre",
+        "dia": 5,
+        "titulo": "Día 5 · La pequeñez del pesebre",
+        "descripcion": "Dios elige la sencillez y la pobreza para manifestar su grandeza."
+      },
+      "adviento": {
+        "activo": true,
+        "esDomingoAdviento": true,
+        "fechaCorta": "20 de diciembre",
+        "tiempoLiturgico": "4o domingo de Adviento",
+        "semana": 4,
+        "etiqueta": "TIEMPO DE ADVIENTO · 4.ª SEMANA",
+        "titulo": "Cuarto Domingo de Adviento",
+        "subtitulo": "Vela morada: El Amor y el Sí de María",
+        "descripcion": "Encendemos las cuatro velas de la corona contemplando el amor de María y José."
+      }
+    },
+    "2026-12-21": {
+      "fechaTexto": "lunes, 21 de diciembre de 2026",
+      "fecha": "2026-12-21",
+      "fechaCorta": "21 de diciembre",
+      "esDomingo": false,
+      "novena": {
+        "activa": true,
+        "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 6 DE 9",
+        "fechaCorta": "21 de diciembre",
+        "dia": 6,
+        "titulo": "Día 6 · La alegría del encuentro",
+        "descripcion": "Como Isabel y Juan el Bautista, saltamos de gozo ante la cercanía del Señor."
+      },
+      "adviento": {
+        "activo": true,
+        "esDomingoAdviento": false,
+        "fechaCorta": "21 de diciembre",
+        "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (21 dic.)",
+        "semana": 4,
+        "etiqueta": "TIEMPO DE ADVIENTO · 4.ª SEMANA",
+        "titulo": "Cuarto Domingo de Adviento",
+        "subtitulo": "Vela morada: El Amor y el Sí de María",
+        "descripcion": "Encendemos las cuatro velas de la corona contemplando el amor de María y José."
+      }
+    },
+    "2026-12-22": {
+      "fechaTexto": "martes, 22 de diciembre de 2026",
+      "fecha": "2026-12-22",
+      "fechaCorta": "22 de diciembre",
+      "esDomingo": false,
+      "novena": {
+        "activa": true,
+        "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 7 DE 9",
+        "fechaCorta": "22 de diciembre",
+        "dia": 7,
+        "titulo": "Día 7 · El Magnificat de María",
+        "descripcion": "Alabamos al Señor con el corazón agradecido de la Virgen María."
+      },
+      "adviento": {
+        "activo": true,
+        "esDomingoAdviento": false,
+        "fechaCorta": "22 de diciembre",
+        "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (22 dic.)",
+        "semana": 4,
+        "etiqueta": "TIEMPO DE ADVIENTO · 4.ª SEMANA",
+        "titulo": "Cuarto Domingo de Adviento",
+        "subtitulo": "Vela morada: El Amor y el Sí de María",
+        "descripcion": "Encendemos las cuatro velas de la corona contemplando el amor de María y José."
+      }
+    },
+    "2026-12-23": {
+      "fechaTexto": "miércoles, 23 de diciembre de 2026",
+      "fecha": "2026-12-23",
+      "fechaCorta": "23 de diciembre",
+      "esDomingo": false,
+      "novena": {
+        "activa": true,
+        "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 8 DE 9",
+        "fechaCorta": "23 de diciembre",
+        "dia": 8,
+        "titulo": "Día 8 · El anuncio a los humildes",
+        "descripcion": "Abrimos las puertas de nuestra casa para que no falte posada al Niño Dios."
+      },
+      "adviento": {
+        "activo": true,
+        "esDomingoAdviento": false,
+        "fechaCorta": "23 de diciembre",
+        "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (23 dic.)",
+        "semana": 4,
+        "etiqueta": "TIEMPO DE ADVIENTO · 4.ª SEMANA",
+        "titulo": "Cuarto Domingo de Adviento",
+        "subtitulo": "Vela morada: El Amor y el Sí de María",
+        "descripcion": "Encendemos las cuatro velas de la corona contemplando el amor de María y José."
+      }
+    },
+    "2026-12-24": {
+      "fechaTexto": "jueves, 24 de diciembre de 2026",
+      "fecha": "2026-12-24",
+      "fechaCorta": "24 de diciembre",
+      "esDomingo": false,
+      "novena": {
+        "activa": true,
+        "etiqueta": "NOVENA DEL NIÑO JESÚS · DÍA 9 DE 9",
+        "fechaCorta": "24 de diciembre",
+        "dia": 9,
+        "titulo": "Día 9 · Nochebuena: El nacimiento del Salvador",
+        "descripcion": "Con alegría y paz celebramos la llegada de Jesús al mundo."
+      },
+      "adviento": {
+        "activo": true,
+        "esDomingoAdviento": false,
+        "fechaCorta": "24 de diciembre",
+        "tiempoLiturgico": "La Natividad del Señor (Misa de medianoche)",
+        "semana": 4,
+        "etiqueta": "TIEMPO DE ADVIENTO · 4.ª SEMANA",
+        "titulo": "Cuarto Domingo de Adviento",
+        "subtitulo": "Vela morada: El Amor y el Sí de María",
+        "descripcion": "Encendemos las cuatro velas de la corona contemplando el amor de María y José."
+      }
+    }
+  }
+}

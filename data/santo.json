@@ -1,1 +1,83 @@
-
+{
+  "fecha": "2026-12-18",
+  "fechaCorta": "18 de diciembre",
+  "etiqueta": "SANTO DEL DÍA",
+  "nombre": "Beata Nemesia Valle\n                San Pablo Nguyen\n                San Flananio de Killaloe\n                San Winebaldo de Hildesheim\n                San Malaquías, AT\n                San Gaciano de Tours\n                San Namfamo de África\n                San  Macabeo, A T\n                San Modesto Jerusalén\n                San Zósimo Roma",
+  "patrono": null,
+  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (18 dic.)",
+  "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+  "imagenUrl": null,
+  "actualizado": "2026-12-18T23:50:52.359Z",
+  "dias": {
+    "2026-12-18": {
+      "fecha": "2026-12-18",
+      "fechaCorta": "18 de diciembre",
+      "etiqueta": "SANTO DEL DÍA",
+      "nombre": "Beata Nemesia Valle\n                San Pablo Nguyen\n                San Flananio de Killaloe\n                San Winebaldo de Hildesheim\n                San Malaquías, AT\n                San Gaciano de Tours\n                San Namfamo de África\n                San  Macabeo, A T\n                San Modesto Jerusalén\n                San Zósimo Roma",
+      "patrono": null,
+      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (18 dic.)",
+      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "imagenUrl": null
+    },
+    "2026-12-19": {
+      "fecha": "2026-12-19",
+      "fechaCorta": "19 de diciembre",
+      "etiqueta": "SANTO DEL DÍA",
+      "nombre": "San Francisco Javier Hà\n                San Anastasio I\n                Beata María de la Providencia Noiszewska\n                San Gregorio de Auxerre\n                Beato Guillermo de Fenolis\n                San Nemecio de Egipto\n                San Urbano V",
+      "patrono": null,
+      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (19 dic.)",
+      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "imagenUrl": null
+    },
+    "2026-12-20": {
+      "fecha": "2026-12-20",
+      "fechaCorta": "20 de diciembre",
+      "etiqueta": "SANTO DEL DÍA",
+      "nombre": "San Domingo de Silos\n                Beato Anton Durcovici\n                San Ceferino de Roma\n                San Filogonio de Antioquía\n                Beato Vicente Romano\n                San Liberal de Roma\n                Beato Miguel Piaszczynski\n                San Urcisino de Duby",
+      "patrono": null,
+      "tiempoLiturgico": "4o domingo de Adviento",
+      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "imagenUrl": null
+    },
+    "2026-12-21": {
+      "fecha": "2026-12-21",
+      "fechaCorta": "21 de diciembre",
+      "etiqueta": "SANTO DEL DÍA",
+      "nombre": "San Pedro Canisio\n                San Miqueas AT\n                Beato Domingo Spadafora\n                San Temístocles de Licia\n                San Zacarías Malaquías\n                Beato Pedro Friedhofen\n                Santos Andrés Dung Lac\n                San Honorato Navarra",
+      "patrono": null,
+      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (21 dic.)",
+      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "imagenUrl": null
+    },
+    "2026-12-22": {
+      "fecha": "2026-12-22",
+      "fechaCorta": "22 de diciembre",
+      "etiqueta": "SANTO DEL DÍA",
+      "nombre": "Beato Francesco María di Francia\n                Santa Francisca Javiera Cabrini\n                San Queremón de Nilópolis\n                San Hungero de Utrecht\n                Santos Cuarenta y tres monjes de Rhait\n                San Isquirión de Egipto\n                Beata María Mancini\n                Beato Tomás Holland\n                Santos Treinta de la vía Labicana\n                San Flaviano Prefecto",
+      "patrono": null,
+      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (22 dic.)",
+      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "imagenUrl": null
+    },
+    "2026-12-23": {
+      "fecha": "2026-12-23",
+      "fechaCorta": "23 de diciembre",
+      "etiqueta": "SANTO DEL DÍA",
+      "nombre": "San Juan de Kety\n                Beato Hartman de Brixen\n                San Teódulo de Creta\n                San Thorlaco de Skalholt\n                San Juan Stone\n                Beato Pablo Meléndez Gonzalo\n                San Ivo de Chartres\n                San Sérvulo de Roma\n                San Antonio de Santa Ana Galvão\n                San José Cho Yun-ho\n                Santa María Margarita de Youville﻿\n                Beato Nicolás Factor\n                Santa Victoria de Roma",
+      "patrono": null,
+      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (23 dic.)",
+      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "imagenUrl": null
+    },
+    "2026-12-24": {
+      "fecha": "2026-12-24",
+      "fechaCorta": "24 de diciembre",
+      "etiqueta": "SANTO DEL DÍA",
+      "nombre": "Santos Antepasados de Jesús,\n                Beato Bartolomé María del Monte\n                Santa Irmina de Tréveris\n                San Delfín de Burdeos\n                Santa Tarsila de Roma\n                Santa Paula Elisabet Cerioli\n                San Juan de Kety\n                San Gregorio Presbítero\n                San Sarbelio Makhluf",
+      "patrono": null,
+      "tiempoLiturgico": "La Natividad del Señor (Misa de medianoche)",
+      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg/960px-Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+  }
+}
