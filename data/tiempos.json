@@ -1,19 +1,1 @@
-const tiemposHoy = tiemposData.dias?.[hoyColombia] || tiemposData;
 
-{/* Se muestra automáticamente del 16 al 24 de diciembre */}
-{tiemposHoy?.novena?.activa && (
-  <section className="seccion-novena">
-    <span>Novena de Aguinaldos · Día {tiemposHoy.novena.dia} de 9</span>
-    <h3>{tiemposHoy.novena.titulo}</h3>
-    <p>{tiemposHoy.novena.reflexion}</p>
-  </section>
-)}
-
-{/* Se muestra automáticamente los domingos de Adviento */}
-{tiemposHoy?.adviento?.esDomingoAdviento && (
-  <section className="seccion-adviento">
-    <span>{tiemposHoy.adviento.nombre}</span>
-    <h3>{tiemposHoy.adviento.vela}</h3>
-    <p>{tiemposHoy.adviento.mensaje}</p>
-  </section>
-)}
