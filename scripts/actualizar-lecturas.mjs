@@ -44,7 +44,6 @@ async function obtenerCampo(fechaCompacta, type, content = '', intento = 1) {
     throw new Error(`HTTP ${res.status} en ${fechaCompacta} (${type}/${content})`);
   }
 
-  // Pausa suave entre peticiones para evitar bloqueos por ráfaga
   await esperar(350);
 
   const texto = limpiarHtml(await res.text());
@@ -80,12 +79,53 @@ function obtenerFechasColombia(cantidadDias = 7) {
   return lista;
 }
 
+function extraerNombreLibro(titulo) {
+  return titulo
+    .replace(
+      /^(Lectura del |Lectura de la |Lectura de los |Santo |Evangelio según San |Evangelio según san |Libro del profeta |Libro de los |Libro de la |Libro de |Primera carta del apóstol san |Segunda carta del apóstol san |Carta del apóstol san |Primera carta de san |Segunda carta de san |Carta de san |Hechos de los )/i,
+      ''
+    )
+    .trim();
+}
+
 function separarTituloYCita(tituloLargo, fallback) {
+  // Evangelizo devuelve ej: "Libro de Jeremías 23,5-8." o "Evangelio según San Mateo 1,18-24."
   const match = tituloLargo.match(/^(.*?)(\s+\d+,\s*[\d\-a-zA-Z.,\s]+)$/);
   if (match) {
-    return { titulo: match[1].trim(), cita: match[2].trim() };
+    const titulo = match[1].trim();
+    const numeros = match[2].trim().replace(/\.$/, '');
+    const libro = extraerNombreLibro(titulo);
+
+    return {
+      titulo,
+      cita: libro ? `${libro} ${numeros}` : numeros,
+    };
   }
   return { titulo: tituloLargo || fallback, cita: '' };
+}
+
+function normalizarBloqueCache(bloque) {
+  if (!bloque || !bloque.cita) return bloque;
+  // Si la cita guardada en caché empieza solo por número (ej. "23,5-8."), anteponer el libro
+  if (/^\d/.test(bloque.cita.trim()) && bloque.titulo) {
+    const libro = extraerNombreLibro(bloque.titulo);
+    const numeros = bloque.cita.trim().replace(/\.$/, '');
+    return {
+      ...bloque,
+      cita: libro ? `${libro} ${numeros}` : numeros,
+    };
+  }
+  return bloque;
+}
+
+function normalizarDiaCache(dia) {
+  return {
+    ...dia,
+    lectura: normalizarBloqueCache(dia.lectura),
+    salmo: normalizarBloqueCache(dia.salmo),
+    segundaLectura: dia.segundaLectura ? normalizarBloqueCache(dia.segundaLectura) : null,
+    evangelio: normalizarBloqueCache(dia.evangelio),
+  };
 }
 
 async function leerCacheExistente() {
@@ -104,9 +144,8 @@ async function main() {
   const dias = {};
 
   for (const { iso, compacta, fechaTexto } of fechas) {
-    // Si el día ya está guardado y tiene evangelio válido, lo reutilizamos sin gastar peticiones
     if (cacheDias[iso]?.evangelio?.texto) {
-      dias[iso] = cacheDias[iso];
+      dias[iso] = normalizarDiaCache(cacheDias[iso]);
       console.log(`CACHE -> ${iso} (${dias[iso].evangelio.cita || dias[iso].evangelio.titulo})`);
       continue;
     }
