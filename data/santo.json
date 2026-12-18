@@ -1,1 +1,10 @@
+const santoHoy = santoData.dias?.[hoyColombia] || santoData;
 
+<section className="seccion-santo">
+  {santoHoy.imagenUrl && (
+    <img src={santoHoy.imagenUrl} alt={santoHoy.nombre} loading="lazy" />
+  )}
+  <h3>{santoHoy.nombre}</h3>
+  <p>{santoHoy.tiempoLiturgico}</p>
+  {santoHoy.biografia && <p>{santoHoy.biografia}</p>}
+</section>
