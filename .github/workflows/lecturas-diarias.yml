@@ -1,13 +1,12 @@
-name: Lecturas del día
+name: Lecturas de la semana
 
 on:
   schedule:
-    # Hora de Colombia = UTC-5 (GitHub usa UTC: suma 5 horas). Formato: minuto hora * * *
-    - cron: '5 5 * * *'     # 12:05 a. m.  (principal)
-    - cron: '35 6 * * *'    # 1:35 a. m.   (respaldo si GitHub retrasa la primera)
-    - cron: '0 9 * * *'     # 4:00 a. m.   (por si la fuente publica tarde)
-    - cron: '0 11 * * *'    # 6:00 a. m.   (último intento de la madrugada)
-  workflow_dispatch:        # también se puede lanzar a mano desde la pestaña Actions
+    # 03:00 UTC = 10:00 p. m. hora Colombia (baja congestión en GitHub, deja todo listo antes de medianoche)
+    - cron: '0 3 * * *'
+    # 09:00 UTC = 4:00 a. m. hora Colombia (respaldo automático)
+    - cron: '0 9 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,29 +19,16 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
-      - name: Instalar navegador
-        run: |
-          npm install --no-save playwright@1.49.1
-          npx playwright install --with-deps chromium
-
-      - name: Leer lecturas del Ordo
+      - name: Descargar lecturas de la semana
         run: node scripts/actualizar-lecturas.mjs
-
-      - name: Guardar diagnóstico si falla
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: diagnostico-lecturas
-          path: debug/
-          if-no-files-found: ignore
 
       - name: Publicar cambios
         run: |
@@ -50,7 +36,7 @@ jobs:
           git config user.email "comunion-bot@users.noreply.github.com"
           git add data/lecturas.json
           if git diff --cached --quiet; then echo "Sin cambios que publicar"; exit 0; fi
-          git commit -m "Lecturas del día $(TZ=America/Bogota date +%F)"
+          git commit -m "Lecturas semanales $(TZ=America/Bogota date +%F)"
           git pull --rebase origin "${{ github.ref_name }}"
           git push
 
