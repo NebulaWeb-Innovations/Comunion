@@ -27,16 +27,16 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Descargar lecturas, santo y tiempos
+      - name: Descargar lecturas y santo del día
         run: node scripts/actualizar-lecturas.mjs
 
       - name: Publicar cambios
         run: |
           git config user.name "comunion-bot"
           git config user.email "comunion-bot@users.noreply.github.com"
-          git add data/lecturas.json data/santo.json data/tiempos.json
+          git add data/lecturas.json data/santo.json
           if git diff --cached --quiet; then echo "Sin cambios que publicar"; exit 0; fi
-          git commit -m "chore: actualizar lecturas, santo y tiempos $(TZ=America/Bogota date +%F)"
+          git commit -m "chore: actualizar lecturas y santo $(TZ=America/Bogota date +%F)"
           git pull --rebase --autostash origin "${{ github.ref_name }}"
           git push
 
