@@ -4,7 +4,6 @@ import path from 'node:path';
 const BASE_URL = 'https://feed.evangelizo.org/v2/reader.php';
 const RUTA_LECTURAS = path.join('data', 'lecturas.json');
 const RUTA_SANTO = path.join('data', 'santo.json');
-const RUTA_TIEMPOS = path.join('data', 'tiempos.json');
 
 const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -17,6 +16,8 @@ function limpiarHtml(html) {
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, '&')
     .replace(/&#039;/g, "'")
+    .replace(/&#171;/g, '«')
+    .replace(/&#187;/g, '»')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
@@ -49,13 +50,31 @@ async function obtenerCampo(fechaCompacta, type, content = '', intento = 1) {
   await esperar(350);
 
   const texto = limpiarHtml(await res.text());
-  return texto === '-' ? '' : texto;
+  if (!texto || texto === '-' || /Reader Evangelizo Error/i.test(texto)) {
+    return '';
+  }
+  return texto;
 }
 
-// Busca imagen y resumen breve del santo en Wikipedia ES para mantener la proporción de la tarjeta
+// Separa el santo principal del resto del santoral concatenado por Evangelizo
+function parsearSantoral(raw) {
+  if (!raw) return { principal: '', otros: [] };
+  const partes = raw
+    .split(/(?=\b(?:San|Santa|Santos|Santas|Beato|Beata|Beatos|Beatas|Venerable|Siervo de Dios|Sierva de Dios)\s+[A-ZÁÉÍÓÚÑ])/g)
+    .map((s) => s.replace(/,\s*(AT|A T)$/i, '').trim())
+    .filter(Boolean);
+
+  if (partes.length === 0) return { principal: raw.trim(), otros: [] };
+  return {
+    principal: partes[0],
+    otros: partes.slice(1),
+  };
+}
+
+// Obtiene biografía completa e imagen libre desde Wikipedia en español
 async function buscarFichaSantoWikipedia(nombreSanto) {
   if (!nombreSanto || /feria|domingo|lunes|martes|miércoles|jueves|viernes|sábado/i.test(nombreSanto)) {
-    return { imagenUrl: null, resumenWiki: '' };
+    return { imagenUrl: null, biografia: '' };
   }
 
   const limpio = nombreSanto
@@ -76,14 +95,13 @@ async function buscarFichaSantoWikipedia(nombreSanto) {
     });
     const searchData = await searchRes.json();
     const tituloPagina = searchData?.query?.search?.[0]?.title;
-    if (!tituloPagina) return { imagenUrl: null, resumenWiki: '' };
+    if (!tituloPagina) return { imagenUrl: null, biografia: '' };
 
     const infoUrl = new URL('https://es.wikipedia.org/w/api.php');
     infoUrl.searchParams.set('action', 'query');
     infoUrl.searchParams.set('titles', tituloPagina);
     infoUrl.searchParams.set('prop', 'pageimages|extracts');
-    infoUrl.searchParams.set('pithumbsize', '800');
-    infoUrl.searchParams.set('exsentences', '2');
+    infoUrl.searchParams.set('pithumbsize', '900');
     infoUrl.searchParams.set('exintro', '1');
     infoUrl.searchParams.set('explaintext', '1');
     infoUrl.searchParams.set('format', 'json');
@@ -96,22 +114,17 @@ async function buscarFichaSantoWikipedia(nombreSanto) {
     const pages = infoData?.query?.pages || {};
     const pagina = Object.values(pages)[0];
 
+    const bio = (pagina?.extract || '')
+      .replace(/Reader Evangelizo Error[^\n]*/gi, '')
+      .trim();
+
     return {
       imagenUrl: pagina?.thumbnail?.source || null,
-      resumenWiki: (pagina?.extract || '').trim(),
+      biografia: bio,
     };
   } catch {
-    return { imagenUrl: null, resumenWiki: '' };
+    return { imagenUrl: null, biografia: '' };
   }
-}
-
-function resumirDescripcion(textoLargo, fallback = '') {
-  const base = (textoLargo || fallback || '').replace(/\s+/g, ' ').trim();
-  if (!base) return '';
-  if (base.length <= 220) return base;
-  const corte = base.slice(0, 217);
-  const ultimoPunto = corte.lastIndexOf('.');
-  return ultimoPunto > 90 ? corte.slice(0, ultimoPunto + 1) : `${corte.trim()}...`;
 }
 
 function extraerPatrono(texto) {
@@ -154,94 +167,10 @@ function obtenerFechasColombia(cantidadDias = 7) {
     const iso = isoFormatter.format(fecha);
     const compacta = iso.replace(/-/g, '');
     const fechaTexto = textoFormatter.format(fecha);
-    const fechaCorta = cortaFormatter.format(fecha); // Ej: "18 de diciembre"
+    const fechaCorta = cortaFormatter.format(fecha);
     lista.push({ iso, compacta, fechaTexto, fechaCorta });
   }
   return lista;
-}
-
-function calcularTiemposEspeciales(isoDate, fechaCorta, tiempoLiturgico = '') {
-  const [year, month, day] = isoDate.split('-').map(Number);
-  const fechaUTC = new Date(Date.UTC(year, month - 1, day));
-  const esDomingo = fechaUTC.getUTCDay() === 0;
-
-  const temasNovena = {
-    16: { dia: 1, titulo: 'Día 1 · La espera de la Promesa', descripcion: 'Preparamos el corazón con humildad y esperanza para recibir al Salvador que viene.' },
-    17: { dia: 2, titulo: 'Día 2 · La fidelidad de Dios', descripcion: 'Contemplamos cómo Dios cumple sus promesas a lo largo de la historia.' },
-    18: { dia: 3, titulo: 'Día 3 · La obediencia de José', descripcion: 'Aprendemos de San José a confiar en los planes de Dios incluso en el silencio.' },
-    19: { dia: 4, titulo: 'Día 4 · El camino hacia Belén', descripcion: 'Acompañamos a María y a José en su peregrinar llenos de fe.' },
-    20: { dia: 5, titulo: 'Día 5 · La pequeñez del pesebre', descripcion: 'Dios elige la sencillez y la pobreza para manifestar su grandeza.' },
-    21: { dia: 6, titulo: 'Día 6 · La alegría del encuentro', descripcion: 'Como Isabel y Juan el Bautista, saltamos de gozo ante la cercanía del Señor.' },
-    22: { dia: 7, titulo: 'Día 7 · El Magnificat de María', descripcion: 'Alabamos al Señor con el corazón agradecido de la Virgen María.' },
-    23: { dia: 8, titulo: 'Día 8 · El anuncio a los humildes', descripcion: 'Abrimos las puertas de nuestra casa para que no falte posada al Niño Dios.' },
-    24: { dia: 9, titulo: 'Día 9 · Nochebuena: El nacimiento del Salvador', descripcion: 'Con alegría y paz celebramos la llegada de Jesús al mundo.' },
-  };
-
-  const novena =
-    month === 12 && day >= 16 && day <= 24
-      ? {
-          activa: true,
-          etiqueta: `NOVENA DEL NIÑO JESÚS · DÍA ${temasNovena[day].dia} DE 9`,
-          fechaCorta,
-          ...temasNovena[day],
-        }
-      : { activa: false };
-
-  const navidadUTC = new Date(Date.UTC(year, 11, 25));
-  const diaSemanaNavidad = navidadUTC.getUTCDay();
-  const diasHastaCuartoDomingo = diaSemanaNavidad === 0 ? 7 : diaSemanaNavidad;
-  const cuartoDomingoUTC = new Date(Date.UTC(year, 11, 25 - diasHastaCuartoDomingo));
-  const primerDomingoUTC = new Date(cuartoDomingoUTC.getTime() - 21 * 24 * 60 * 60 * 1000);
-  const enPeriodoAdviento = fechaUTC >= primerDomingoUTC && fechaUTC < navidadUTC;
-
-  const infoVelas = {
-    1: {
-      semana: 1,
-      etiqueta: 'TIEMPO DE ADVIENTO · 1.ª SEMANA',
-      titulo: 'Primer Domingo de Adviento',
-      subtitulo: 'Vela morada: La Esperanza y la Profecía',
-      descripcion: 'Encendemos la primera vela de la corona recordando la vigilancia y la promesa de los profetas.',
-    },
-    2: {
-      semana: 2,
-      etiqueta: 'TIEMPO DE ADVIENTO · 2.ª SEMANA',
-      titulo: 'Segundo Domingo de Adviento',
-      subtitulo: 'Vela morada: La Paz y el Camino de Belén',
-      descripcion: 'Encendemos la segunda vela preparando los caminos del Señor con conversión y paz.',
-    },
-    3: {
-      semana: 3,
-      etiqueta: 'TIEMPO DE ADVIENTO · 3.ª SEMANA',
-      titulo: 'Tercer Domingo de Adviento (Gaudete)',
-      subtitulo: 'Vela rosada: La Alegría del Señor cercano',
-      descripcion: 'Domingo de Gaudete: encendemos la vela rosada porque el nacimiento de Jesús está cerca.',
-    },
-    4: {
-      semana: 4,
-      etiqueta: 'TIEMPO DE ADVIENTO · 4.ª SEMANA',
-      titulo: 'Cuarto Domingo de Adviento',
-      subtitulo: 'Vela morada: El Amor y el Sí de María',
-      descripcion: 'Encendemos las cuatro velas de la corona contemplando el amor de María y José.',
-    },
-  };
-
-  let adviento = { activo: false, esDomingoAdviento: false };
-
-  if (enPeriodoAdviento) {
-    const diffDias = Math.floor((fechaUTC - primerDomingoUTC) / (24 * 60 * 60 * 1000));
-    const semanaActual = Math.min(4, Math.floor(diffDias / 7) + 1);
-    const detalle = infoVelas[semanaActual];
-
-    adviento = {
-      activo: true,
-      esDomingoAdviento: esDomingo,
-      fechaCorta,
-      tiempoLiturgico: tiempoLiturgico || detalle.titulo,
-      ...detalle,
-    };
-  }
-
-  return { fecha: isoDate, fechaCorta, esDomingo, novena, adviento };
 }
 
 function extraerNombreLibro(titulo) {
@@ -289,7 +218,6 @@ async function main() {
 
   const diasLecturas = {};
   const diasSantos = {};
-  const diasTiempos = {};
 
   for (const { iso, compacta, fechaTexto, fechaCorta } of fechas) {
     let tiempoLiturgico = cacheSantos[iso]?.tiempoLiturgico || '';
@@ -333,44 +261,45 @@ async function main() {
       console.log(`OK LECTURAS -> ${iso} (${eva.cita})`);
     }
 
-    // 2. SANTO DEL DÍA (con estructura exacta de la tarjeta visual)
-    if (cacheSantos[iso]?.nombre && cacheSantos[iso]?.fechaCorta) {
-      diasSantos[iso] = cacheSantos[iso];
-      console.log(`CACHE SANTO -> ${iso} (${diasSantos[iso].nombre})`);
+    // 2. SANTO DEL DÍA (solo usa caché si ya está limpio y sin error de Evangelizo)
+    const cachedSanto = cacheSantos[iso];
+    const cacheValido =
+      cachedSanto?.nombre &&
+      cachedSanto?.fechaCorta &&
+      !cachedSanto?.otrosSantos === false &&
+      !/Reader Evangelizo Error/i.test(cachedSanto?.biografia || cachedSanto?.descripcion || '');
+
+    if (cacheValido) {
+      diasSantos[iso] = cachedSanto;
+      console.log(`CACHE SANTO -> ${iso} (${cachedSanto.nombre})`);
     } else {
       if (!tiempoLiturgico) {
         tiempoLiturgico = await obtenerCampo(compacta, 'liturgic_t');
       }
-      const nombreSantoRaw = await obtenerCampo(compacta, 'saint');
-      const biografiaRaw = nombreSantoRaw ? await obtenerCampo(compacta, 'saint_life') : '';
-      const { imagenUrl, resumenWiki } = await buscarFichaSantoWikipedia(nombreSantoRaw);
+      const santoralRaw = await obtenerCampo(compacta, 'saint');
+      const { principal, otros } = parsearSantoral(santoralRaw);
+      const { imagenUrl, biografia } = await buscarFichaSantoWikipedia(principal);
 
-      const nombreFinal = nombreSantoRaw || tiempoLiturgico || 'Feria del tiempo litúrgico';
-      const textoCompleto = biografiaRaw || resumenWiki;
-      const patrono = extraerPatrono(textoCompleto);
-      const descripcion = resumirDescripcion(
-        textoCompleto,
-        tiempoLiturgico ? `Celebración litúrgica correspondiente a ${tiempoLiturgico.toLowerCase()}.` : ''
-      );
+      const nombreFinal = principal || tiempoLiturgico || 'Feria del tiempo litúrgico';
+      const patrono = extraerPatrono(biografia);
+      const biografiaFinal =
+        biografia ||
+        (tiempoLiturgico
+          ? `Memoria litúrgica correspondiente a ${tiempoLiturgico.toLowerCase()}.`
+          : 'Jornada de oración y reflexión en el calendario litúrgico de la Iglesia.');
 
       diasSantos[iso] = {
         fecha: iso,
         fechaCorta,
-        etiqueta: 'SANTO DEL DÍA',
         nombre: nombreFinal,
+        otrosSantos: otros,
         patrono: patrono || null,
         tiempoLiturgico: tiempoLiturgico || '',
-        descripcion,
+        biografia: biografiaFinal,
         imagenUrl,
       };
       console.log(`OK SANTO -> ${iso} (${nombreFinal} | img: ${imagenUrl ? 'SÍ' : 'CRUZ'})`);
     }
-
-    // 3. NOVENA Y DOMINGOS DE ADVIENTO
-    diasTiempos[iso] = {
-      fechaTexto,
-      ...calcularTiemposEspeciales(iso, fechaCorta, diasSantos[iso].tiempoLiturgico),
-    };
   }
 
   const hoyIso = fechas[0].iso;
@@ -399,13 +328,7 @@ async function main() {
     'utf-8'
   );
 
-  await fs.writeFile(
-    RUTA_TIEMPOS,
-    JSON.stringify({ ...diasTiempos[hoyIso], actualizado, dias: diasTiempos }, null, 2),
-    'utf-8'
-  );
-
-  console.log('Archivos actualizados: data/lecturas.json, data/santo.json y data/tiempos.json');
+  console.log('Archivos actualizados: data/lecturas.json y data/santo.json');
 }
 
 main().catch((err) => {
