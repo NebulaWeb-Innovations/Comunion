@@ -1,83 +1,158 @@
 {
-  "fecha": "2026-12-18",
-  "fechaCorta": "18 de diciembre",
-  "etiqueta": "SANTO DEL DÍA",
-  "nombre": "Beata Nemesia Valle\n                San Pablo Nguyen\n                San Flananio de Killaloe\n                San Winebaldo de Hildesheim\n                San Malaquías, AT\n                San Gaciano de Tours\n                San Namfamo de África\n                San  Macabeo, A T\n                San Modesto Jerusalén\n                San Zósimo Roma",
+  "fecha": "2026-12-19",
+  "fechaCorta": "19 de diciembre",
+  "nombre": "San Francisco Javier Hà",
+  "otrosSantos": [
+    "San Anastasio I",
+    "Beata María de la Providencia Noiszewska",
+    "San Gregorio de Auxerre",
+    "Beato Guillermo de Fenolis",
+    "San Nemecio de Egipto",
+    "San Urbano V"
+  ],
   "patrono": null,
-  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (18 dic.)",
-  "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
-  "imagenUrl": null,
-  "actualizado": "2026-12-18T23:50:52.359Z",
+  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (19 dic.)",
+  "biografia": "Francisco de Sandoval y Rojas (Madrid, julio de 1598-13 de noviembre de 1635),​ duque de Cea, y II duque de Lerma, fue un noble español, hijo primogénito de Cristóbal Gómez de Sandoval, I duque de Uceda y valido del rey Felipe III; y nieto primogénito de Francisco de Sandoval y Rojas, duque de Lerma, padre del anterior y predecesor en el valimiento de Felipe III.",
+  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Francisco_G%C3%B3mez_de_Sandoval.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "actualizado": "2026-12-19T08:49:36.977Z",
   "dias": {
-    "2026-12-18": {
-      "fecha": "2026-12-18",
-      "fechaCorta": "18 de diciembre",
-      "etiqueta": "SANTO DEL DÍA",
-      "nombre": "Beata Nemesia Valle\n                San Pablo Nguyen\n                San Flananio de Killaloe\n                San Winebaldo de Hildesheim\n                San Malaquías, AT\n                San Gaciano de Tours\n                San Namfamo de África\n                San  Macabeo, A T\n                San Modesto Jerusalén\n                San Zósimo Roma",
-      "patrono": null,
-      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (18 dic.)",
-      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
-      "imagenUrl": null
-    },
     "2026-12-19": {
       "fecha": "2026-12-19",
       "fechaCorta": "19 de diciembre",
-      "etiqueta": "SANTO DEL DÍA",
-      "nombre": "San Francisco Javier Hà\n                San Anastasio I\n                Beata María de la Providencia Noiszewska\n                San Gregorio de Auxerre\n                Beato Guillermo de Fenolis\n                San Nemecio de Egipto\n                San Urbano V",
+      "nombre": "San Francisco Javier Hà",
+      "otrosSantos": [
+        "San Anastasio I",
+        "Beata María de la Providencia Noiszewska",
+        "San Gregorio de Auxerre",
+        "Beato Guillermo de Fenolis",
+        "San Nemecio de Egipto",
+        "San Urbano V"
+      ],
       "patrono": null,
       "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (19 dic.)",
-      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
-      "imagenUrl": null
+      "biografia": "Francisco de Sandoval y Rojas (Madrid, julio de 1598-13 de noviembre de 1635),​ duque de Cea, y II duque de Lerma, fue un noble español, hijo primogénito de Cristóbal Gómez de Sandoval, I duque de Uceda y valido del rey Felipe III; y nieto primogénito de Francisco de Sandoval y Rojas, duque de Lerma, padre del anterior y predecesor en el valimiento de Felipe III.",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Francisco_G%C3%B3mez_de_Sandoval.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     "2026-12-20": {
       "fecha": "2026-12-20",
       "fechaCorta": "20 de diciembre",
-      "etiqueta": "SANTO DEL DÍA",
-      "nombre": "San Domingo de Silos\n                Beato Anton Durcovici\n                San Ceferino de Roma\n                San Filogonio de Antioquía\n                Beato Vicente Romano\n                San Liberal de Roma\n                Beato Miguel Piaszczynski\n                San Urcisino de Duby",
+      "nombre": "San Domingo de Silos",
+      "otrosSantos": [
+        "Beato Anton Durcovici",
+        "San Ceferino de Roma",
+        "San Filogonio de Antioquía",
+        "Beato Vicente Romano",
+        "San Liberal de Roma",
+        "Beato Miguel Piaszczynski",
+        "San Urcisino de Duby"
+      ],
       "patrono": null,
       "tiempoLiturgico": "4o domingo de Adviento",
-      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "biografia": "Memoria litúrgica correspondiente a 4o domingo de adviento.",
       "imagenUrl": null
     },
     "2026-12-21": {
       "fecha": "2026-12-21",
       "fechaCorta": "21 de diciembre",
-      "etiqueta": "SANTO DEL DÍA",
-      "nombre": "San Pedro Canisio\n                San Miqueas AT\n                Beato Domingo Spadafora\n                San Temístocles de Licia\n                San Zacarías Malaquías\n                Beato Pedro Friedhofen\n                Santos Andrés Dung Lac\n                San Honorato Navarra",
+      "nombre": "San Pedro Canisio",
+      "otrosSantos": [
+        "San Miqueas AT",
+        "Beato Domingo Spadafora",
+        "San Temístocles de Licia",
+        "San Zacarías Malaquías",
+        "Beato Pedro Friedhofen",
+        "Santos Andrés Dung Lac",
+        "San Honorato Navarra"
+      ],
       "patrono": null,
       "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (21 dic.)",
-      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
-      "imagenUrl": null
+      "biografia": "San Pedro Canisio (Nimega, Países Bajos, 8 de mayo de 1521 - Friburgo, Suiza, 21 de diciembre de 1595) es conocido como el segundo apóstol de Alemania. Fue un teólogo, jesuita y doctor de la Iglesia católica. Su nombre original es Pieter Kanijs. Se le considera patrón de la prensa religiosa y de los consultores. \nFue llamado el \"Martillo de los Herejes\" por la claridad y elocuencia con que criticaba las posiciones de los cristianos no católicos. Está entre los iniciadores de la prensa católica. Aún en la lucha por defender la Iglesia católica aconsejaba Pedro: \"No hieran, no humillen, pero defiendan la religión con toda su alma\".\nSan Pedro Canisio fue considerado por la Iglesia católica como el segundo más importante apóstol en llevar la fe católica a Alemania, siendo el primero de estos san Bonifacio. Se le atribuye el haber iniciado la prensa católica. Fue uno de los primeros jesuitas.",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Saint_Petrus_Canisius.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     "2026-12-22": {
       "fecha": "2026-12-22",
       "fechaCorta": "22 de diciembre",
-      "etiqueta": "SANTO DEL DÍA",
-      "nombre": "Beato Francesco María di Francia\n                Santa Francisca Javiera Cabrini\n                San Queremón de Nilópolis\n                San Hungero de Utrecht\n                Santos Cuarenta y tres monjes de Rhait\n                San Isquirión de Egipto\n                Beata María Mancini\n                Beato Tomás Holland\n                Santos Treinta de la vía Labicana\n                San Flaviano Prefecto",
+      "nombre": "Beato Francesco María di Francia",
+      "otrosSantos": [
+        "Santa Francisca Javiera Cabrini",
+        "San Queremón de Nilópolis",
+        "San Hungero de Utrecht",
+        "Santos Cuarenta y tres monjes de Rhait",
+        "San Isquirión de Egipto",
+        "Beata María Mancini",
+        "Beato Tomás Holland",
+        "Santos Treinta de la vía Labicana",
+        "San Flaviano Prefecto"
+      ],
       "patrono": null,
       "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (22 dic.)",
-      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
-      "imagenUrl": null
+      "biografia": "Antonio Gherardi, nacido Antonio Tatoti (Rieti, 20 de septiembre de 1638 - Roma, 10 de mayo de 1702), fue un pintor, arquitecto y escultor del barroco.",
+      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Antonio_Gherardi.jpg/960px-Antonio_Gherardi.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     "2026-12-23": {
       "fecha": "2026-12-23",
       "fechaCorta": "23 de diciembre",
-      "etiqueta": "SANTO DEL DÍA",
-      "nombre": "San Juan de Kety\n                Beato Hartman de Brixen\n                San Teódulo de Creta\n                San Thorlaco de Skalholt\n                San Juan Stone\n                Beato Pablo Meléndez Gonzalo\n                San Ivo de Chartres\n                San Sérvulo de Roma\n                San Antonio de Santa Ana Galvão\n                San José Cho Yun-ho\n                Santa María Margarita de Youville﻿\n                Beato Nicolás Factor\n                Santa Victoria de Roma",
+      "nombre": "San Juan de Kety",
+      "otrosSantos": [
+        "Beato Hartman de Brixen",
+        "San Teódulo de Creta",
+        "San Thorlaco de Skalholt",
+        "San Juan Stone",
+        "Beato Pablo Meléndez Gonzalo",
+        "San Ivo de Chartres",
+        "San Sérvulo de Roma",
+        "San Antonio de",
+        "Santa Ana Galvão",
+        "San José Cho Yun-ho",
+        "Santa María Margarita de Youville",
+        "Beato Nicolás Factor",
+        "Santa Victoria de Roma"
+      ],
       "patrono": null,
       "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (23 dic.)",
-      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
-      "imagenUrl": null
+      "biografia": "San Juan Cancio, en polaco Jan Kęty​ o Jan Kanty (Kęty, Polonia, 23 de junio de 1390 - Cracovia, 24 de diciembre de 1473) fue un sacerdote polaco, teólogo y escolástico de gran prestigio en su momento. Es venerado como santo por la Iglesia católica.",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Jan_Kanty.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     "2026-12-24": {
       "fecha": "2026-12-24",
       "fechaCorta": "24 de diciembre",
-      "etiqueta": "SANTO DEL DÍA",
-      "nombre": "Santos Antepasados de Jesús,\n                Beato Bartolomé María del Monte\n                Santa Irmina de Tréveris\n                San Delfín de Burdeos\n                Santa Tarsila de Roma\n                Santa Paula Elisabet Cerioli\n                San Juan de Kety\n                San Gregorio Presbítero\n                San Sarbelio Makhluf",
+      "nombre": "Santos Antepasados de Jesús,",
+      "otrosSantos": [
+        "Beato Bartolomé María del Monte",
+        "Santa Irmina de Tréveris",
+        "San Delfín de Burdeos",
+        "Santa Tarsila de Roma",
+        "Santa Paula Elisabet Cerioli",
+        "San Juan de Kety",
+        "San Gregorio Presbítero",
+        "San Sarbelio Makhluf"
+      ],
       "patrono": null,
       "tiempoLiturgico": "La Natividad del Señor (Misa de medianoche)",
-      "descripcion": "Reader Evangelizo Error : wrong param &#171; type &#187; : saint_life NAME &#171; Reader Evangelizo &#187; SYNOPSIS http://feed.evangelizo.org/v2/reader.php [params...",
+      "biografia": "La Cofradía de Nuestro Padre Jesús Nazareno y Nuestra Señora de la Soledad es una cofradía de culto católico que tiene su sede canónica en la Catedral de San Cristóbal de La Laguna de la ciudad homónima, en la isla de Tenerife, en la comunidad autónoma de Canarias (España).",
       "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg/960px-Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "2026-12-25": {
+      "fecha": "2026-12-25",
+      "fechaCorta": "25 de diciembre",
+      "nombre": "Beata María de los Apóstoles von Wüllenweber",
+      "otrosSantos": [
+        "Beata Antonia María Verna",
+        "Santa Eugenia de Roma",
+        "Beato Miguel Nakasima",
+        "Beato Pedro el",
+        "Venerable",
+        "Santos Jovino y Basileo",
+        "San Alberto Chmielowski",
+        "Beata Elías de",
+        "San Clemente",
+        "Beato Bentivolio de Bonis",
+        "Santa Anastasia de Roma"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "La Natividad del Señor (Misa de día)",
+      "biografia": "Francisco María de la Cruz Jordán (16 de junio de 1848 - 8 de septiembre de 1918), fue un sacerdote católico alemán y fundador de la Sociedad del Divino Salvador, el 8 de diciembre de 1881, y de la Congregación de hermanas del Divino Salvador, el 8 de diciembre de 1888, comúnmente llamados los Salvatorianos y Salvatorianas. Fue beatificado durante el pontificado del Papa Francisco en la Archibasílica de San Juan de Letrán, en Roma, por el Cardenal Angelo De Donatis, vicario de Su Santidad para la diócesis de Roma, el 15 de mayo de 2021.",
+      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg/960px-Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   }
 }
