@@ -1,38 +1,22 @@
 {
-  "fecha": "2026-12-19",
-  "fechaCorta": "19 de diciembre",
-  "nombre": "San Francisco Javier Hà",
+  "fecha": "2026-12-20",
+  "fechaCorta": "20 de diciembre",
+  "nombre": "San Domingo de Silos",
   "otrosSantos": [
-    "San Anastasio I",
-    "Beata María de la Providencia Noiszewska",
-    "San Gregorio de Auxerre",
-    "Beato Guillermo de Fenolis",
-    "San Nemecio de Egipto",
-    "San Urbano V"
+    "Beato Anton Durcovici",
+    "San Ceferino de Roma",
+    "San Filogonio de Antioquía",
+    "Beato Vicente Romano",
+    "San Liberal de Roma",
+    "Beato Miguel Piaszczynski",
+    "San Urcisino de Duby"
   ],
   "patrono": null,
-  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (19 dic.)",
-  "biografia": "Francisco de Sandoval y Rojas (Madrid, julio de 1598-13 de noviembre de 1635),​ duque de Cea, y II duque de Lerma, fue un noble español, hijo primogénito de Cristóbal Gómez de Sandoval, I duque de Uceda y valido del rey Felipe III; y nieto primogénito de Francisco de Sandoval y Rojas, duque de Lerma, padre del anterior y predecesor en el valimiento de Felipe III.",
-  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Francisco_G%C3%B3mez_de_Sandoval.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "actualizado": "2026-12-19T14:54:32.183Z",
+  "tiempoLiturgico": "4o domingo de Adviento",
+  "biografia": "Memoria litúrgica correspondiente a 4o domingo de adviento.",
+  "imagenUrl": null,
+  "actualizado": "2026-12-20T08:55:16.830Z",
   "dias": {
-    "2026-12-19": {
-      "fecha": "2026-12-19",
-      "fechaCorta": "19 de diciembre",
-      "nombre": "San Francisco Javier Hà",
-      "otrosSantos": [
-        "San Anastasio I",
-        "Beata María de la Providencia Noiszewska",
-        "San Gregorio de Auxerre",
-        "Beato Guillermo de Fenolis",
-        "San Nemecio de Egipto",
-        "San Urbano V"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (19 dic.)",
-      "biografia": "Francisco de Sandoval y Rojas (Madrid, julio de 1598-13 de noviembre de 1635),​ duque de Cea, y II duque de Lerma, fue un noble español, hijo primogénito de Cristóbal Gómez de Sandoval, I duque de Uceda y valido del rey Felipe III; y nieto primogénito de Francisco de Sandoval y Rojas, duque de Lerma, padre del anterior y predecesor en el valimiento de Felipe III.",
-      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Francisco_G%C3%B3mez_de_Sandoval.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
     "2026-12-20": {
       "fecha": "2026-12-20",
       "fechaCorta": "20 de diciembre",
@@ -153,6 +137,23 @@
       "tiempoLiturgico": "La Natividad del Señor (Misa de día)",
       "biografia": "Francisco María de la Cruz Jordán (16 de junio de 1848 - 8 de septiembre de 1918), fue un sacerdote católico alemán y fundador de la Sociedad del Divino Salvador, el 8 de diciembre de 1881, y de la Congregación de hermanas del Divino Salvador, el 8 de diciembre de 1888, comúnmente llamados los Salvatorianos y Salvatorianas. Fue beatificado durante el pontificado del Papa Francisco en la Archibasílica de San Juan de Letrán, en Roma, por el Cardenal Angelo De Donatis, vicario de Su Santidad para la diócesis de Roma, el 15 de mayo de 2021.",
       "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg/960px-Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "2026-12-26": {
+      "fecha": "2026-12-26",
+      "fechaCorta": "26 de diciembre",
+      "nombre": "Santa Vicenta María López y Vicuña",
+      "otrosSantos": [
+        "Beata Inés Phila",
+        "San Zósimo de Roma",
+        "Beato Segundo Pollo",
+        "San Zenón de Mayuma",
+        "San Eutimio de Sardes",
+        "San Dionisio de Roma"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "San Esteban, promártir",
+      "biografia": "Vicenta María López de Vicuña (Cascante, Navarra, 22 de marzo de 1847 - Madrid, 26 de diciembre de 1890)​ fue una religiosa católica española, fundadora de la Hermanas del Servicio Doméstico de la Inmaculada Concepción.​ Esta congregación recibió la aprobación del papa León XIII en 1888.​",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/VicentaLopezVicu%C3%B1a.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   }
 }
