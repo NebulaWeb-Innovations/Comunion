@@ -1,40 +1,22 @@
 {
-  "fecha": "2026-12-20",
-  "fechaCorta": "20 de diciembre",
-  "nombre": "San Domingo de Silos",
+  "fecha": "2026-12-21",
+  "fechaCorta": "21 de diciembre",
+  "nombre": "San Pedro Canisio",
   "otrosSantos": [
-    "Beato Anton Durcovici",
-    "San Ceferino de Roma",
-    "San Filogonio de Antioquía",
-    "Beato Vicente Romano",
-    "San Liberal de Roma",
-    "Beato Miguel Piaszczynski",
-    "San Urcisino de Duby"
+    "San Miqueas AT",
+    "Beato Domingo Spadafora",
+    "San Temístocles de Licia",
+    "San Zacarías Malaquías",
+    "Beato Pedro Friedhofen",
+    "Santos Andrés Dung Lac",
+    "San Honorato Navarra"
   ],
   "patrono": null,
-  "tiempoLiturgico": "4o domingo de Adviento",
-  "biografia": "Memoria litúrgica correspondiente a 4o domingo de adviento.",
-  "imagenUrl": null,
-  "actualizado": "2026-12-20T15:08:11.256Z",
+  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (21 dic.)",
+  "biografia": "San Pedro Canisio (Nimega, Países Bajos, 8 de mayo de 1521 - Friburgo, Suiza, 21 de diciembre de 1595) es conocido como el segundo apóstol de Alemania. Fue un teólogo, jesuita y doctor de la Iglesia católica. Su nombre original es Pieter Kanijs. Se le considera patrón de la prensa religiosa y de los consultores. \nFue llamado el \"Martillo de los Herejes\" por la claridad y elocuencia con que criticaba las posiciones de los cristianos no católicos. Está entre los iniciadores de la prensa católica. Aún en la lucha por defender la Iglesia católica aconsejaba Pedro: \"No hieran, no humillen, pero defiendan la religión con toda su alma\".\nSan Pedro Canisio fue considerado por la Iglesia católica como el segundo más importante apóstol en llevar la fe católica a Alemania, siendo el primero de estos san Bonifacio. Se le atribuye el haber iniciado la prensa católica. Fue uno de los primeros jesuitas.",
+  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Saint_Petrus_Canisius.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "actualizado": "2026-12-21T09:57:30.710Z",
   "dias": {
-    "2026-12-20": {
-      "fecha": "2026-12-20",
-      "fechaCorta": "20 de diciembre",
-      "nombre": "San Domingo de Silos",
-      "otrosSantos": [
-        "Beato Anton Durcovici",
-        "San Ceferino de Roma",
-        "San Filogonio de Antioquía",
-        "Beato Vicente Romano",
-        "San Liberal de Roma",
-        "Beato Miguel Piaszczynski",
-        "San Urcisino de Duby"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "4o domingo de Adviento",
-      "biografia": "Memoria litúrgica correspondiente a 4o domingo de adviento.",
-      "imagenUrl": null
-    },
     "2026-12-21": {
       "fecha": "2026-12-21",
       "fechaCorta": "21 de diciembre",
@@ -154,6 +136,24 @@
       "tiempoLiturgico": "San Esteban, promártir",
       "biografia": "Vicenta María López de Vicuña (Cascante, Navarra, 22 de marzo de 1847 - Madrid, 26 de diciembre de 1890)​ fue una religiosa católica española, fundadora de la Hermanas del Servicio Doméstico de la Inmaculada Concepción.​ Esta congregación recibió la aprobación del papa León XIII en 1888.​",
       "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/VicentaLopezVicu%C3%B1a.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "2026-12-27": {
+      "fecha": "2026-12-27",
+      "fechaCorta": "27 de diciembre",
+      "nombre": "San Juan, apóstol y evangelista",
+      "otrosSantos": [
+        "Beato José María Corbín Ferrer",
+        "San Teodoro «Grapto»",
+        "Beato Alfredo Parte",
+        "Beato Francisco Spoto",
+        "Beata Sara Salkaházi",
+        "Beato Odoardo Focherini",
+        "Santa Fabiola de Roma"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "La Sagrada Familia de Jesús, María y José",
+      "biografia": "San Juan hace referencia a varios artículos:",
+      "imagenUrl": null
     }
   }
 }
