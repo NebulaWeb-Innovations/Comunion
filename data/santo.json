@@ -1,40 +1,24 @@
 {
-  "fecha": "2026-12-21",
-  "fechaCorta": "21 de diciembre",
-  "nombre": "San Pedro Canisio",
+  "fecha": "2026-12-22",
+  "fechaCorta": "22 de diciembre",
+  "nombre": "Beato Francesco María di Francia",
   "otrosSantos": [
-    "San Miqueas AT",
-    "Beato Domingo Spadafora",
-    "San Temístocles de Licia",
-    "San Zacarías Malaquías",
-    "Beato Pedro Friedhofen",
-    "Santos Andrés Dung Lac",
-    "San Honorato Navarra"
+    "Santa Francisca Javiera Cabrini",
+    "San Queremón de Nilópolis",
+    "San Hungero de Utrecht",
+    "Santos Cuarenta y tres monjes de Rhait",
+    "San Isquirión de Egipto",
+    "Beata María Mancini",
+    "Beato Tomás Holland",
+    "Santos Treinta de la vía Labicana",
+    "San Flaviano Prefecto"
   ],
   "patrono": null,
-  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (21 dic.)",
-  "biografia": "San Pedro Canisio (Nimega, Países Bajos, 8 de mayo de 1521 - Friburgo, Suiza, 21 de diciembre de 1595) es conocido como el segundo apóstol de Alemania. Fue un teólogo, jesuita y doctor de la Iglesia católica. Su nombre original es Pieter Kanijs. Se le considera patrón de la prensa religiosa y de los consultores. \nFue llamado el \"Martillo de los Herejes\" por la claridad y elocuencia con que criticaba las posiciones de los cristianos no católicos. Está entre los iniciadores de la prensa católica. Aún en la lucha por defender la Iglesia católica aconsejaba Pedro: \"No hieran, no humillen, pero defiendan la religión con toda su alma\".\nSan Pedro Canisio fue considerado por la Iglesia católica como el segundo más importante apóstol en llevar la fe católica a Alemania, siendo el primero de estos san Bonifacio. Se le atribuye el haber iniciado la prensa católica. Fue uno de los primeros jesuitas.",
-  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Saint_Petrus_Canisius.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "actualizado": "2026-12-21T18:43:25.634Z",
+  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (22 dic.)",
+  "biografia": "Antonio Gherardi, nacido Antonio Tatoti (Rieti, 20 de septiembre de 1638 - Roma, 10 de mayo de 1702), fue un pintor, arquitecto y escultor del barroco.",
+  "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Antonio_Gherardi.jpg/960px-Antonio_Gherardi.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "actualizado": "2026-12-22T09:44:11.662Z",
   "dias": {
-    "2026-12-21": {
-      "fecha": "2026-12-21",
-      "fechaCorta": "21 de diciembre",
-      "nombre": "San Pedro Canisio",
-      "otrosSantos": [
-        "San Miqueas AT",
-        "Beato Domingo Spadafora",
-        "San Temístocles de Licia",
-        "San Zacarías Malaquías",
-        "Beato Pedro Friedhofen",
-        "Santos Andrés Dung Lac",
-        "San Honorato Navarra"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (21 dic.)",
-      "biografia": "San Pedro Canisio (Nimega, Países Bajos, 8 de mayo de 1521 - Friburgo, Suiza, 21 de diciembre de 1595) es conocido como el segundo apóstol de Alemania. Fue un teólogo, jesuita y doctor de la Iglesia católica. Su nombre original es Pieter Kanijs. Se le considera patrón de la prensa religiosa y de los consultores. \nFue llamado el \"Martillo de los Herejes\" por la claridad y elocuencia con que criticaba las posiciones de los cristianos no católicos. Está entre los iniciadores de la prensa católica. Aún en la lucha por defender la Iglesia católica aconsejaba Pedro: \"No hieran, no humillen, pero defiendan la religión con toda su alma\".\nSan Pedro Canisio fue considerado por la Iglesia católica como el segundo más importante apóstol en llevar la fe católica a Alemania, siendo el primero de estos san Bonifacio. Se le atribuye el haber iniciado la prensa católica. Fue uno de los primeros jesuitas.",
-      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Saint_Petrus_Canisius.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
     "2026-12-22": {
       "fecha": "2026-12-22",
       "fechaCorta": "22 de diciembre",
@@ -154,6 +138,26 @@
       "tiempoLiturgico": "La Sagrada Familia de Jesús, María y José",
       "biografia": "San Juan hace referencia a varios artículos:",
       "imagenUrl": null
+    },
+    "2026-12-28": {
+      "fecha": "2026-12-28",
+      "fechaCorta": "28 de diciembre",
+      "nombre": "San Francisco de Sales",
+      "otrosSantos": [
+        "Santos Niños Inocentes",
+        "Santa Catalina Volpicelli",
+        "Beata Matías de Nazareis",
+        "Beato Gregorio Khomysyn",
+        "San Teona de Alejandría",
+        "San Antonio de Lérins",
+        "San Gaspar del Búfalo",
+        "Santa Catalina (Caterina) Volpicelli",
+        "San Teodoro Tebaida"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "Los Santos Inocentes",
+      "biografia": "San Francisco de Sales (Castillo de Sales, Thorens-Glières, Ducado de Saboya, 21 de agosto de 1567-Lyon, Francia, 28 de diciembre de 1622) fue un clérigo católico saboyano. Fue nombrado obispo de Ginebra, Suiza, pero nunca pudo tomar posesión de la sede episcopal debido al calvinismo imperante en la ciudad y permaneció en su residencia saboyana de Annecy. Fue proclamado beato en 1662 y santo en 1665 por Alejandro VII, así como doctor de la Iglesia en 1877 por Pío IX. Su festividad es el 24 de enero. \nProcedente de una familia noble, eligió el camino de fe cristiana dedicando su vida a Dios y renunció a todos sus títulos de nobleza. Se distinguió por su profunda fe y por su actitud conciliadora ante las divisiones religiosas que la Reforma protestante había provocado en su tierra. Es también conocido por sus escritos sobre dirección y formación espiritual, en particular la Introducción a la vida devota y el Tratado del amor de Dios. Llegó también a ser uno de los teólogos más respetados de su tiempo. Fue un gran predicador y fundó, con la baronesa Juana de Chantal, la Orden de la Visitación. Ejerció una fuerte influencia dentro de la Iglesia Católica y también fue muy relevante entre gobernantes civiles, especialmente los duques de Saboya Carlos Manuel I y Víctor Amadeo I, la regente de Saboya, Cristina de Francia, y los reyes de Francia Enrique IV y Luis XIII. \nEstudió humanidades y teología en el Colegio de Clermont, de los jesuitas. Continuó sus estudios en la Universidad de París. En la Universidad de Padua estudió derecho, como deseaba su padre, concluyendo la carrera de forma brillante con el doctorado en derecho canónico y derecho civil.\nDejó un importante testimonio escrito sobre la vida cristiana. En 1923 la Iglesia católica lo nombró santo patrón de los periodistas y de los escritores.",
+      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales%2C_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_%28bgw19_0375%29_%28cropped%29.jpg/960px-Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales%2C_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_%28bgw19_0375%29_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   }
 }
