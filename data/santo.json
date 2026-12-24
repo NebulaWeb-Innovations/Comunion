@@ -1,52 +1,23 @@
 {
-  "fecha": "2026-12-23",
-  "fechaCorta": "23 de diciembre",
-  "nombre": "San Juan de Kety",
+  "fecha": "2026-12-24",
+  "fechaCorta": "24 de diciembre",
+  "nombre": "Santos Antepasados de Jesús,",
   "otrosSantos": [
-    "Beato Hartman de Brixen",
-    "San Teódulo de Creta",
-    "San Thorlaco de Skalholt",
-    "San Juan Stone",
-    "Beato Pablo Meléndez Gonzalo",
-    "San Ivo de Chartres",
-    "San Sérvulo de Roma",
-    "San Antonio de",
-    "Santa Ana Galvão",
-    "San José Cho Yun-ho",
-    "Santa María Margarita de Youville",
-    "Beato Nicolás Factor",
-    "Santa Victoria de Roma"
+    "Beato Bartolomé María del Monte",
+    "Santa Irmina de Tréveris",
+    "San Delfín de Burdeos",
+    "Santa Tarsila de Roma",
+    "Santa Paula Elisabet Cerioli",
+    "San Juan de Kety",
+    "San Gregorio Presbítero",
+    "San Sarbelio Makhluf"
   ],
   "patrono": null,
-  "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (23 dic.)",
-  "biografia": "San Juan Cancio, en polaco Jan Kęty​ o Jan Kanty (Kęty, Polonia, 23 de junio de 1390 - Cracovia, 24 de diciembre de 1473) fue un sacerdote polaco, teólogo y escolástico de gran prestigio en su momento. Es venerado como santo por la Iglesia católica.",
-  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Jan_Kanty.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "actualizado": "2026-12-23T16:23:23.816Z",
+  "tiempoLiturgico": "La Natividad del Señor (Misa de medianoche)",
+  "biografia": "La Cofradía de Nuestro Padre Jesús Nazareno y Nuestra Señora de la Soledad es una cofradía de culto católico que tiene su sede canónica en la Catedral de San Cristóbal de La Laguna de la ciudad homónima, en la isla de Tenerife, en la comunidad autónoma de Canarias (España).",
+  "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg/960px-Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "actualizado": "2026-12-24T09:42:16.866Z",
   "dias": {
-    "2026-12-23": {
-      "fecha": "2026-12-23",
-      "fechaCorta": "23 de diciembre",
-      "nombre": "San Juan de Kety",
-      "otrosSantos": [
-        "Beato Hartman de Brixen",
-        "San Teódulo de Creta",
-        "San Thorlaco de Skalholt",
-        "San Juan Stone",
-        "Beato Pablo Meléndez Gonzalo",
-        "San Ivo de Chartres",
-        "San Sérvulo de Roma",
-        "San Antonio de",
-        "Santa Ana Galvão",
-        "San José Cho Yun-ho",
-        "Santa María Margarita de Youville",
-        "Beato Nicolás Factor",
-        "Santa Victoria de Roma"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "Feria de Adviento: Semana antes de Navidad (23 dic.)",
-      "biografia": "San Juan Cancio, en polaco Jan Kęty​ o Jan Kanty (Kęty, Polonia, 23 de junio de 1390 - Cracovia, 24 de diciembre de 1473) fue un sacerdote polaco, teólogo y escolástico de gran prestigio en su momento. Es venerado como santo por la Iglesia católica.",
-      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Jan_Kanty.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
     "2026-12-24": {
       "fecha": "2026-12-24",
       "fechaCorta": "24 de diciembre",
@@ -163,6 +134,31 @@
       "tiempoLiturgico": "5o día de la Octava de Navidad",
       "biografia": "David de Gales (Caerfi, 500 - Tyddewi, 589) (en galés Dewi Sant), también conocido como David de Menevia, fue un obispo y abad galés del siglo VI. Es venerado como santo por las Iglesias Católica y Anglicana y fue declarado santo patrón de Gales.",
       "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Jesus_Chapel_St_David.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "2026-12-30": {
+      "fecha": "2026-12-30",
+      "fechaCorta": "30 de diciembre",
+      "nombre": "Beato Juan María Boccardo",
+      "otrosSantos": [
+        "San Felix I",
+        "San Anisio de Tesalónica",
+        "San Perpetuo de Tours",
+        "San Geremaro de Fly",
+        "San Egvino de Worcester",
+        "Beata Eugenia Ravasco",
+        "San Rainerio de Forcone",
+        "Beata Margarita Colonna",
+        "San Rogerio de Canne",
+        "San Lorenzo de Frazzanò",
+        "Beata  Colonna",
+        "San Fabio de Mauritania",
+        "San Hermetes de Bononia",
+        "San Jocundo de Aosta"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "6o día de la Octava de Navidad",
+      "biografia": "Giovanni Maria Boccardo (Moncalieri, 20 de noviembre de 1848 - Pancalieri, 30 de diciembre de 1913), fue un presbítero italiano, fundador de la congregación de las Hijas Pobres de San Gaetano;​ en 1998 el Papa Juan Pablo II lo proclamó beato.​​",
+      "imagenUrl": null
     }
   }
 }
