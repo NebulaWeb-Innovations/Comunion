@@ -1,42 +1,26 @@
 {
-  "fecha": "2026-12-24",
-  "fechaCorta": "24 de diciembre",
-  "nombre": "Santos Antepasados de Jesús,",
+  "fecha": "2026-12-25",
+  "fechaCorta": "25 de diciembre",
+  "nombre": "Beata María de los Apóstoles von Wüllenweber",
   "otrosSantos": [
-    "Beato Bartolomé María del Monte",
-    "Santa Irmina de Tréveris",
-    "San Delfín de Burdeos",
-    "Santa Tarsila de Roma",
-    "Santa Paula Elisabet Cerioli",
-    "San Juan de Kety",
-    "San Gregorio Presbítero",
-    "San Sarbelio Makhluf"
+    "Beata Antonia María Verna",
+    "Santa Eugenia de Roma",
+    "Beato Miguel Nakasima",
+    "Beato Pedro el",
+    "Venerable",
+    "Santos Jovino y Basileo",
+    "San Alberto Chmielowski",
+    "Beata Elías de",
+    "San Clemente",
+    "Beato Bentivolio de Bonis",
+    "Santa Anastasia de Roma"
   ],
   "patrono": null,
-  "tiempoLiturgico": "La Natividad del Señor (Misa de medianoche)",
-  "biografia": "La Cofradía de Nuestro Padre Jesús Nazareno y Nuestra Señora de la Soledad es una cofradía de culto católico que tiene su sede canónica en la Catedral de San Cristóbal de La Laguna de la ciudad homónima, en la isla de Tenerife, en la comunidad autónoma de Canarias (España).",
-  "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg/960px-Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "actualizado": "2026-12-24T16:12:48.761Z",
+  "tiempoLiturgico": "La Natividad del Señor (Misa de día)",
+  "biografia": "Francisco María de la Cruz Jordán (16 de junio de 1848 - 8 de septiembre de 1918), fue un sacerdote católico alemán y fundador de la Sociedad del Divino Salvador, el 8 de diciembre de 1881, y de la Congregación de hermanas del Divino Salvador, el 8 de diciembre de 1888, comúnmente llamados los Salvatorianos y Salvatorianas. Fue beatificado durante el pontificado del Papa Francisco en la Archibasílica de San Juan de Letrán, en Roma, por el Cardenal Angelo De Donatis, vicario de Su Santidad para la diócesis de Roma, el 15 de mayo de 2021.",
+  "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg/960px-Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "actualizado": "2026-12-25T09:43:51.649Z",
   "dias": {
-    "2026-12-24": {
-      "fecha": "2026-12-24",
-      "fechaCorta": "24 de diciembre",
-      "nombre": "Santos Antepasados de Jesús,",
-      "otrosSantos": [
-        "Beato Bartolomé María del Monte",
-        "Santa Irmina de Tréveris",
-        "San Delfín de Burdeos",
-        "Santa Tarsila de Roma",
-        "Santa Paula Elisabet Cerioli",
-        "San Juan de Kety",
-        "San Gregorio Presbítero",
-        "San Sarbelio Makhluf"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "La Natividad del Señor (Misa de medianoche)",
-      "biografia": "La Cofradía de Nuestro Padre Jesús Nazareno y Nuestra Señora de la Soledad es una cofradía de culto católico que tiene su sede canónica en la Catedral de San Cristóbal de La Laguna de la ciudad homónima, en la isla de Tenerife, en la comunidad autónoma de Canarias (España).",
-      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg/960px-Procesi%C3%B3n_Magna_in_La_Laguna_21.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
     "2026-12-25": {
       "fecha": "2026-12-25",
       "fechaCorta": "25 de diciembre",
@@ -159,6 +143,27 @@
       "tiempoLiturgico": "6o día de la Octava de Navidad",
       "biografia": "Giovanni Maria Boccardo (Moncalieri, 20 de noviembre de 1848 - Pancalieri, 30 de diciembre de 1913), fue un presbítero italiano, fundador de la congregación de las Hijas Pobres de San Gaetano;​ en 1998 el Papa Juan Pablo II lo proclamó beato.​​",
       "imagenUrl": null
+    },
+    "2026-12-31": {
+      "fecha": "2026-12-31",
+      "fechaCorta": "31 de diciembre",
+      "nombre": "Santa Catalina Labouré\n                santa Catalina Labouré",
+      "otrosSantos": [
+        "San Juan Francisco Regis",
+        "Santa Donata de Roma",
+        "San Mario de Lausanne",
+        "Santa Columba de Sens",
+        "Beato Alano de Solminihac",
+        "San Zótico de Constantinopla",
+        "San Barbaciano de Ravena",
+        "Beata Josefina Nicoli",
+        "Santa Melania de Jerusalem",
+        "San Silvestre I"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "7o día de la Octava de Navidad",
+      "biografia": "Santa Catalina Labouré (en francés: Catherine Labouré; Fain-lès-Moutiers, 2 de mayo de 1806 - París, 31 de diciembre de 1876) fue una hija de la caridad y una vidente, que sostuvo transmitir el pedido de la Virgen María de crear la Medalla Milagrosa, que hoy en día llevan millones de católicos y aún no católicos. Es una Santa de la Iglesia Católica.",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Catherine_Labour%C3%A9.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   }
 }
