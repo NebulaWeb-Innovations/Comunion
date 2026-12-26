@@ -1,48 +1,21 @@
 {
-  "fecha": "2026-12-25",
-  "fechaCorta": "25 de diciembre",
-  "nombre": "Beata María de los Apóstoles von Wüllenweber",
+  "fecha": "2026-12-26",
+  "fechaCorta": "26 de diciembre",
+  "nombre": "Santa Vicenta María López y Vicuña",
   "otrosSantos": [
-    "Beata Antonia María Verna",
-    "Santa Eugenia de Roma",
-    "Beato Miguel Nakasima",
-    "Beato Pedro el",
-    "Venerable",
-    "Santos Jovino y Basileo",
-    "San Alberto Chmielowski",
-    "Beata Elías de",
-    "San Clemente",
-    "Beato Bentivolio de Bonis",
-    "Santa Anastasia de Roma"
+    "Beata Inés Phila",
+    "San Zósimo de Roma",
+    "Beato Segundo Pollo",
+    "San Zenón de Mayuma",
+    "San Eutimio de Sardes",
+    "San Dionisio de Roma"
   ],
   "patrono": null,
-  "tiempoLiturgico": "La Natividad del Señor (Misa de día)",
-  "biografia": "Francisco María de la Cruz Jordán (16 de junio de 1848 - 8 de septiembre de 1918), fue un sacerdote católico alemán y fundador de la Sociedad del Divino Salvador, el 8 de diciembre de 1881, y de la Congregación de hermanas del Divino Salvador, el 8 de diciembre de 1888, comúnmente llamados los Salvatorianos y Salvatorianas. Fue beatificado durante el pontificado del Papa Francisco en la Archibasílica de San Juan de Letrán, en Roma, por el Cardenal Angelo De Donatis, vicario de Su Santidad para la diócesis de Roma, el 15 de mayo de 2021.",
-  "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg/960px-Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "actualizado": "2026-12-25T16:20:45.957Z",
+  "tiempoLiturgico": "San Esteban, promártir",
+  "biografia": "Vicenta María López de Vicuña (Cascante, Navarra, 22 de marzo de 1847 - Madrid, 26 de diciembre de 1890)​ fue una religiosa católica española, fundadora de la Hermanas del Servicio Doméstico de la Inmaculada Concepción.​ Esta congregación recibió la aprobación del papa León XIII en 1888.​",
+  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/VicentaLopezVicu%C3%B1a.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "actualizado": "2026-12-26T09:17:28.456Z",
   "dias": {
-    "2026-12-25": {
-      "fecha": "2026-12-25",
-      "fechaCorta": "25 de diciembre",
-      "nombre": "Beata María de los Apóstoles von Wüllenweber",
-      "otrosSantos": [
-        "Beata Antonia María Verna",
-        "Santa Eugenia de Roma",
-        "Beato Miguel Nakasima",
-        "Beato Pedro el",
-        "Venerable",
-        "Santos Jovino y Basileo",
-        "San Alberto Chmielowski",
-        "Beata Elías de",
-        "San Clemente",
-        "Beato Bentivolio de Bonis",
-        "Santa Anastasia de Roma"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "La Natividad del Señor (Misa de día)",
-      "biografia": "Francisco María de la Cruz Jordán (16 de junio de 1848 - 8 de septiembre de 1918), fue un sacerdote católico alemán y fundador de la Sociedad del Divino Salvador, el 8 de diciembre de 1881, y de la Congregación de hermanas del Divino Salvador, el 8 de diciembre de 1888, comúnmente llamados los Salvatorianos y Salvatorianas. Fue beatificado durante el pontificado del Papa Francisco en la Archibasílica de San Juan de Letrán, en Roma, por el Cardenal Angelo De Donatis, vicario de Su Santidad para la diócesis de Roma, el 15 de mayo de 2021.",
-      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg/960px-Steinfeld_Franziskus_Maria_vom_Kreuze_Jordan.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
     "2026-12-26": {
       "fecha": "2026-12-26",
       "fechaCorta": "26 de diciembre",
@@ -164,6 +137,34 @@
       "tiempoLiturgico": "7o día de la Octava de Navidad",
       "biografia": "Santa Catalina Labouré (en francés: Catherine Labouré; Fain-lès-Moutiers, 2 de mayo de 1806 - París, 31 de diciembre de 1876) fue una hija de la caridad y una vidente, que sostuvo transmitir el pedido de la Virgen María de crear la Medalla Milagrosa, que hoy en día llevan millones de católicos y aún no católicos. Es una Santa de la Iglesia Católica.",
       "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Catherine_Labour%C3%A9.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "2027-01-01": {
+      "fecha": "2027-01-01",
+      "fechaCorta": "1 de enero",
+      "nombre": "San Vicente María Strambi",
+      "otrosSantos": [
+        "Beato Mariano Konopinski",
+        "San Eugendo del Jura",
+        "San Almaquio de Roma",
+        "San Fulgencio de Ruspe",
+        "Santa Zdislava de Gablonné",
+        "San Segismundo Gorazdowski",
+        "San Guillermo de Dijon",
+        "Beato Luis Grozde",
+        "San Frodoberto de Troyes",
+        "Beato Hugolino de Gualdo Cattaneo",
+        "Beato Valentín Paquay",
+        "San Justino de Chietti",
+        "San José María Tomasi",
+        "San Claro de Vienne",
+        "San Odilón de Cluny",
+        "San Basilio Magno",
+        "Beato Andrés Gómez Sáez"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "Santa María, Madre de Dios",
+      "biografia": "San Vicente María Strambi fue un sacerdote y religioso, uno de los primeros miembros de la Congregación de los Pasionistas en ocupar una sede obispal.\nSu nombre era Vicente Dominic Salvatore Strambi. Nació en Civitavecchia, Italia, el 1 de enero de 1745; y murió en Roma, el 1 de enero de 1824. Fue canonizado por el papa Pío XII en 1950.",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Strambi.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   }
 }
