@@ -1,38 +1,22 @@
 {
-  "fecha": "2026-12-26",
-  "fechaCorta": "26 de diciembre",
-  "nombre": "Santa Vicenta María López y Vicuña",
+  "fecha": "2026-12-27",
+  "fechaCorta": "27 de diciembre",
+  "nombre": "San Juan, apóstol y evangelista",
   "otrosSantos": [
-    "Beata Inés Phila",
-    "San Zósimo de Roma",
-    "Beato Segundo Pollo",
-    "San Zenón de Mayuma",
-    "San Eutimio de Sardes",
-    "San Dionisio de Roma"
+    "Beato José María Corbín Ferrer",
+    "San Teodoro «Grapto»",
+    "Beato Alfredo Parte",
+    "Beato Francisco Spoto",
+    "Beata Sara Salkaházi",
+    "Beato Odoardo Focherini",
+    "Santa Fabiola de Roma"
   ],
   "patrono": null,
-  "tiempoLiturgico": "San Esteban, promártir",
-  "biografia": "Vicenta María López de Vicuña (Cascante, Navarra, 22 de marzo de 1847 - Madrid, 26 de diciembre de 1890)​ fue una religiosa católica española, fundadora de la Hermanas del Servicio Doméstico de la Inmaculada Concepción.​ Esta congregación recibió la aprobación del papa León XIII en 1888.​",
-  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/VicentaLopezVicu%C3%B1a.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "actualizado": "2026-12-26T15:35:04.850Z",
+  "tiempoLiturgico": "La Sagrada Familia de Jesús, María y José",
+  "biografia": "San Juan hace referencia a varios artículos:",
+  "imagenUrl": null,
+  "actualizado": "2026-12-27T09:41:30.937Z",
   "dias": {
-    "2026-12-26": {
-      "fecha": "2026-12-26",
-      "fechaCorta": "26 de diciembre",
-      "nombre": "Santa Vicenta María López y Vicuña",
-      "otrosSantos": [
-        "Beata Inés Phila",
-        "San Zósimo de Roma",
-        "Beato Segundo Pollo",
-        "San Zenón de Mayuma",
-        "San Eutimio de Sardes",
-        "San Dionisio de Roma"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "San Esteban, promártir",
-      "biografia": "Vicenta María López de Vicuña (Cascante, Navarra, 22 de marzo de 1847 - Madrid, 26 de diciembre de 1890)​ fue una religiosa católica española, fundadora de la Hermanas del Servicio Doméstico de la Inmaculada Concepción.​ Esta congregación recibió la aprobación del papa León XIII en 1888.​",
-      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/VicentaLopezVicu%C3%B1a.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
     "2026-12-27": {
       "fecha": "2026-12-27",
       "fechaCorta": "27 de diciembre",
@@ -165,6 +149,35 @@
       "tiempoLiturgico": "Santa María, Madre de Dios",
       "biografia": "San Vicente María Strambi fue un sacerdote y religioso, uno de los primeros miembros de la Congregación de los Pasionistas en ocupar una sede obispal.\nSu nombre era Vicente Dominic Salvatore Strambi. Nació en Civitavecchia, Italia, el 1 de enero de 1745; y murió en Roma, el 1 de enero de 1824. Fue canonizado por el papa Pío XII en 1950.",
       "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Strambi.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "2027-01-02": {
+      "fecha": "2027-01-02",
+      "fechaCorta": "2 de enero",
+      "nombre": "Santa Epifanía",
+      "otrosSantos": [
+        "San Gregorio de Nacianzo",
+        "San Basilio Magno",
+        "San Mainquino de Luimneach",
+        "San Airaldo de Maurienne",
+        "Beato Marcolino Amanni",
+        "San Adalardo de Corbie",
+        "Beatos Guillermo Repin",
+        "Beata Estefanía Quinzani",
+        "Beata María Ana Soureau-Blondin",
+        "San Macario de Egipto",
+        "San Vincenciano de Tulle",
+        "San Bladulfo  de Bobbio",
+        "San Telesforo de Roma",
+        "San Juan Bueno de Milán",
+        "Beato Pedro Cortasa Monclús",
+        "Santos Argeo de Cori",
+        "San Silvestre de Troina",
+        "San Teodoro de Marsella"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "Feria de tiempo de Navidad (2 ene.)",
+      "biografia": "La epifanía, también conocida como Teofanía en la tradición cristiana oriental,​ por etimología, del griego επιφάνεια que significa 'manifestación', es un acontecimiento religioso. Para muchas culturas las epifanías corresponden a revelaciones o apariciones en donde los profetas, chamanes, médicos brujos, oráculos o astrólogos interpretaban visiones más allá de este mundo.\nEs también una fiesta cristiana en la que Jesús toma una presencia humana en la tierra, es decir, Jesús se «da a conocer».​\nEn el cristianismo occidental, esta festividad conmemora principalmente (aunque no exclusivamente) la visita de los Reyes Magos al Niño Jesús y, por lo tanto, la manifestación física de Jesucristo ante los gentiles.​​ A veces se le llama «Día de los Reyes Magos» y, en algunas tradiciones, se celebra como la «Pequeña Navidad».​ Además, la fiesta de la Epifanía, en algunas denominaciones, también da inicio al tiempo litúrgico de Epifanía.​​\nPor otro lado, los cristianos orientales conmemoran el bautismo de Jesús en el río Jordán, considerado como su manifestación al mundo como Hijo de Dios.​ y lo celebran como la Fiesta de la Epifanía o de la Teofanía. El lugar tradicional del ministerio de Juan el Bautista se encuentra en Al-Maghtas, en Jordania, y el bautismo de Jesús se conmemoraba antiguamente en  época bizantina por una cruz en medio del río Jordán, entre el sitio jordano y Qasr el Yahud en Cisjordania.​​\nLa fecha tradicional de la festividad es el 6 de enero. Sin embargo, desde 1970, en algunos países la celebración se lleva a cabo el domingo posterior al 1 de enero. Las Iglesias orientales que aún siguen el calendario juliano celebran la festividad el 19 de enero, según el calendario gregoriano utilizado internacionalmente.​ debido a la diferencia actual de 13 días entre los calendarios juliano y gregoriano.​ Los alauitas y los cristianos de Oriente Medio también celebran la festividad el 19 de enero.​​​\nEn muchas iglesias occidentales, la víspera de la festividad se celebra como Noche de Reyes (víspera de la Epifanía) el 5 de enero.​​ El lunes después de la Epifanía se conoce como Plough Monday.​\nEntre las costumbres populares de la Epifanía se incluyen los cánticos de la Epifanía, marcar la puerta con tiza, bendecir la casa, consumir roscón de Reyes, natación invernal, así como asistir a servicios religiosos.​ Es costumbre entre los cristianos de muchas localidades retirar sus decoraciones navideñas en la víspera de la Epifanía (Noche de Reyes),​ aunque en otros países cristianos se suelen retirar en la fiesta de la Fiesta de la Candelaria, la conclusión de la Epifanía.​​​ Según una tradición del siglo XVII, es de mal augurio quitar las decoraciones navideñas antes de la víspera de la Epifanía, y quienes no las quitan en esa fecha tienen la oportunidad de hacerlo en la Candelaria. ​​​",
+      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Epifan%C3%ADa_de_Roland_de_Mois.jpg/960px-Epifan%C3%ADa_de_Roland_de_Mois.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   }
 }
