@@ -1,44 +1,25 @@
 {
-  "fecha": "2026-12-28",
-  "fechaCorta": "28 de diciembre",
-  "nombre": "San Francisco de Sales",
+  "fecha": "2026-12-29",
+  "fechaCorta": "29 de diciembre",
+  "nombre": "San David A.T.",
   "otrosSantos": [
-    "Santos Niños Inocentes",
-    "Santa Catalina Volpicelli",
-    "Beata Matías de Nazareis",
-    "Beato Gregorio Khomysyn",
-    "San Teona de Alejandría",
-    "San Antonio de Lérins",
-    "San Gaspar del Búfalo",
-    "Santa Catalina (Caterina) Volpicelli",
-    "San Teodoro Tebaida"
+    "San Tomás Becket,",
+    "San Trófimo de Arlés",
+    "San Martiniano de Milán",
+    "San Marcelo Akimetes, abad",
+    "San Libosio de Vaga",
+    "Beato Juan Bautista Ferreres Boluda",
+    "San Ebrulfo de OroËr",
+    "Beato Guillermo Howard",
+    "Beato Gerardo Cagnoli",
+    "Beato José Aparicio Sanz\n                Sant Benedicta Ion Kyong-nyon"
   ],
   "patrono": null,
-  "tiempoLiturgico": "Los Santos Inocentes",
-  "biografia": "San Francisco de Sales (Castillo de Sales, Thorens-Glières, Ducado de Saboya, 21 de agosto de 1567-Lyon, Francia, 28 de diciembre de 1622) fue un clérigo católico saboyano. Fue nombrado obispo de Ginebra, Suiza, pero nunca pudo tomar posesión de la sede episcopal debido al calvinismo imperante en la ciudad y permaneció en su residencia saboyana de Annecy. Fue proclamado beato en 1662 y santo en 1665 por Alejandro VII, así como doctor de la Iglesia en 1877 por Pío IX. Su festividad es el 24 de enero. \nProcedente de una familia noble, eligió el camino de fe cristiana dedicando su vida a Dios y renunció a todos sus títulos de nobleza. Se distinguió por su profunda fe y por su actitud conciliadora ante las divisiones religiosas que la Reforma protestante había provocado en su tierra. Es también conocido por sus escritos sobre dirección y formación espiritual, en particular la Introducción a la vida devota y el Tratado del amor de Dios. Llegó también a ser uno de los teólogos más respetados de su tiempo. Fue un gran predicador y fundó, con la baronesa Juana de Chantal, la Orden de la Visitación. Ejerció una fuerte influencia dentro de la Iglesia Católica y también fue muy relevante entre gobernantes civiles, especialmente los duques de Saboya Carlos Manuel I y Víctor Amadeo I, la regente de Saboya, Cristina de Francia, y los reyes de Francia Enrique IV y Luis XIII. \nEstudió humanidades y teología en el Colegio de Clermont, de los jesuitas. Continuó sus estudios en la Universidad de París. En la Universidad de Padua estudió derecho, como deseaba su padre, concluyendo la carrera de forma brillante con el doctorado en derecho canónico y derecho civil.\nDejó un importante testimonio escrito sobre la vida cristiana. En 1923 la Iglesia católica lo nombró santo patrón de los periodistas y de los escritores.",
-  "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales%2C_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_%28bgw19_0375%29_%28cropped%29.jpg/960px-Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales%2C_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_%28bgw19_0375%29_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "actualizado": "2026-12-28T19:52:43.555Z",
+  "tiempoLiturgico": "5o día de la Octava de Navidad",
+  "biografia": "David de Gales (Caerfi, 500 - Tyddewi, 589) (en galés Dewi Sant), también conocido como David de Menevia, fue un obispo y abad galés del siglo VI. Es venerado como santo por las Iglesias Católica y Anglicana y fue declarado santo patrón de Gales.",
+  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Jesus_Chapel_St_David.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "actualizado": "2026-12-29T10:18:35.363Z",
   "dias": {
-    "2026-12-28": {
-      "fecha": "2026-12-28",
-      "fechaCorta": "28 de diciembre",
-      "nombre": "San Francisco de Sales",
-      "otrosSantos": [
-        "Santos Niños Inocentes",
-        "Santa Catalina Volpicelli",
-        "Beata Matías de Nazareis",
-        "Beato Gregorio Khomysyn",
-        "San Teona de Alejandría",
-        "San Antonio de Lérins",
-        "San Gaspar del Búfalo",
-        "Santa Catalina (Caterina) Volpicelli",
-        "San Teodoro Tebaida"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "Los Santos Inocentes",
-      "biografia": "San Francisco de Sales (Castillo de Sales, Thorens-Glières, Ducado de Saboya, 21 de agosto de 1567-Lyon, Francia, 28 de diciembre de 1622) fue un clérigo católico saboyano. Fue nombrado obispo de Ginebra, Suiza, pero nunca pudo tomar posesión de la sede episcopal debido al calvinismo imperante en la ciudad y permaneció en su residencia saboyana de Annecy. Fue proclamado beato en 1662 y santo en 1665 por Alejandro VII, así como doctor de la Iglesia en 1877 por Pío IX. Su festividad es el 24 de enero. \nProcedente de una familia noble, eligió el camino de fe cristiana dedicando su vida a Dios y renunció a todos sus títulos de nobleza. Se distinguió por su profunda fe y por su actitud conciliadora ante las divisiones religiosas que la Reforma protestante había provocado en su tierra. Es también conocido por sus escritos sobre dirección y formación espiritual, en particular la Introducción a la vida devota y el Tratado del amor de Dios. Llegó también a ser uno de los teólogos más respetados de su tiempo. Fue un gran predicador y fundó, con la baronesa Juana de Chantal, la Orden de la Visitación. Ejerció una fuerte influencia dentro de la Iglesia Católica y también fue muy relevante entre gobernantes civiles, especialmente los duques de Saboya Carlos Manuel I y Víctor Amadeo I, la regente de Saboya, Cristina de Francia, y los reyes de Francia Enrique IV y Luis XIII. \nEstudió humanidades y teología en el Colegio de Clermont, de los jesuitas. Continuó sus estudios en la Universidad de París. En la Universidad de Padua estudió derecho, como deseaba su padre, concluyendo la carrera de forma brillante con el doctorado en derecho canónico y derecho civil.\nDejó un importante testimonio escrito sobre la vida cristiana. En 1923 la Iglesia católica lo nombró santo patrón de los periodistas y de los escritores.",
-      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales%2C_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_%28bgw19_0375%29_%28cropped%29.jpg/960px-Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales%2C_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_%28bgw19_0375%29_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
     "2026-12-29": {
       "fecha": "2026-12-29",
       "fechaCorta": "29 de diciembre",
@@ -181,6 +162,28 @@
       "tiempoLiturgico": "2o domingo de Navidad",
       "biografia": "La veneración del Santísimo Nombre de Jesús comenzó de facto en los primeros tiempos de la Iglesia, como muestran los cristograma que decoran el  arte cristiano primitivo. En el catolicismo, la veneración al Santísimo Nombre de Jesús (en italiano: Santissimo Nome di Gesù) es una devoción que se desarrolló como un tipo de devoción independiente en la Edad Moderna, en paralelo a la del Sagrado Corazón. La Letanía del Santo Nombre es una oración católica de rito romano, probablemente del siglo XV (Bernardino de Siena y Juan de Capistrano).​ La Fiesta del Santísimo Nombre de Jesús fue introducida en 1530.\nLa veneración del Nomina sacra en forma de variantes del cristograma tiene una tradición que se remonta al cristianismo primitivo.​​​\nExisten prácticas de devoción relacionadas en el cristianismo oriental (c.f. oración de Jesús).​ El día de la fiesta se celebra bien como la Fiesta del Santísimo Nombre de Jesús o como la de la Circuncisión de Jesús, en diversas iglesias cristianas.",
       "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/IHS_monogram_Gesu.jpg/960px-IHS_monogram_Gesu.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "2027-01-04": {
+      "fecha": "2027-01-04",
+      "fechaCorta": "4 de enero",
+      "nombre": "Santa Isabel Ana Seton",
+      "otrosSantos": [
+        "Beata Cristiana Menabuoi",
+        "San Rigoberto de Reims",
+        "San Ferreolo de Uzés",
+        "Santa Angela de Foligno",
+        "Santa Faraildis de Brouay",
+        "San Hermes de Mesia",
+        "San Rigomerio de Meaux",
+        "Beato Tomás Plumtree",
+        "San Gregorio de Langres",
+        "Beato Euquerio Llanillo García",
+        "Santa Dafrosa de Roma"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "Feria de tiempo de Navidad (4 ene.)",
+      "biografia": "El Santuario Nacional de Santa Isabel Ana Seton​ (en inglés: National Shrine of St. Elizabeth Ann Seton)​​ \nes un sitio religioso de Estados Unidos y un centro educativo en Emmitsburg, Maryland,​ que rinde homenaje a la vida y la misión de Elizabeth Ann Seton (28 de agosto de 1774 - 4 de enero de 1821) , la primera ciudadana nativa de los Estados Unidos en ser canonizada por la Iglesia católica. Es a la vez una basílica menor y un santuario nacional.\nNacida de una familia anglicana prominente en la ciudad de Nueva York , Elizabeth Ann Bayley Seton se convirtió a la fe católica en la iglesia de San Pedro , de la calle Barclay en el bajo Manhattan , 14 de marzo de 1805. Por invitación del Rev. Louis William Dubourg. La Madre Seton llegó a Maryland en 1808 y abrió una escuela al lado de la capilla del Seminario de Santa María en Baltimore.\nUna casa de piedra y el cementerio se han incorporado a los terrenos de la capilla, que también incluye una basílica, un museo, la capilla mortuoria donde los restos de la Madre Seton una vez fueron sepultados y un centro de visitantes. El santuario es parte de la arquidiócesis de Baltimore y es un destino para muchos católicos que van en peregrinación religiosa.",
+      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Seton_shrine_basilica_Emmitsburg_MD1.jpg/960px-Seton_shrine_basilica_Emmitsburg_MD1.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   }
 }
