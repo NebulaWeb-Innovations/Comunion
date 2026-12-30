@@ -1,46 +1,29 @@
 {
-  "fecha": "2026-12-29",
-  "fechaCorta": "29 de diciembre",
-  "nombre": "San David A.T.",
+  "fecha": "2026-12-30",
+  "fechaCorta": "30 de diciembre",
+  "nombre": "Beato Juan María Boccardo",
   "otrosSantos": [
-    "San Tomás Becket,",
-    "San Trófimo de Arlés",
-    "San Martiniano de Milán",
-    "San Marcelo Akimetes, abad",
-    "San Libosio de Vaga",
-    "Beato Juan Bautista Ferreres Boluda",
-    "San Ebrulfo de OroËr",
-    "Beato Guillermo Howard",
-    "Beato Gerardo Cagnoli",
-    "Beato José Aparicio Sanz\n                Sant Benedicta Ion Kyong-nyon"
+    "San Felix I",
+    "San Anisio de Tesalónica",
+    "San Perpetuo de Tours",
+    "San Geremaro de Fly",
+    "San Egvino de Worcester",
+    "Beata Eugenia Ravasco",
+    "San Rainerio de Forcone",
+    "Beata Margarita Colonna",
+    "San Rogerio de Canne",
+    "San Lorenzo de Frazzanò",
+    "Beata  Colonna",
+    "San Fabio de Mauritania",
+    "San Hermetes de Bononia",
+    "San Jocundo de Aosta"
   ],
   "patrono": null,
-  "tiempoLiturgico": "5o día de la Octava de Navidad",
-  "biografia": "David de Gales (Caerfi, 500 - Tyddewi, 589) (en galés Dewi Sant), también conocido como David de Menevia, fue un obispo y abad galés del siglo VI. Es venerado como santo por las Iglesias Católica y Anglicana y fue declarado santo patrón de Gales.",
-  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Jesus_Chapel_St_David.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "actualizado": "2026-12-29T16:59:53.540Z",
+  "tiempoLiturgico": "6o día de la Octava de Navidad",
+  "biografia": "Giovanni Maria Boccardo (Moncalieri, 20 de noviembre de 1848 - Pancalieri, 30 de diciembre de 1913), fue un presbítero italiano, fundador de la congregación de las Hijas Pobres de San Gaetano;​ en 1998 el Papa Juan Pablo II lo proclamó beato.​​",
+  "imagenUrl": null,
+  "actualizado": "2026-12-30T10:09:54.662Z",
   "dias": {
-    "2026-12-29": {
-      "fecha": "2026-12-29",
-      "fechaCorta": "29 de diciembre",
-      "nombre": "San David A.T.",
-      "otrosSantos": [
-        "San Tomás Becket,",
-        "San Trófimo de Arlés",
-        "San Martiniano de Milán",
-        "San Marcelo Akimetes, abad",
-        "San Libosio de Vaga",
-        "Beato Juan Bautista Ferreres Boluda",
-        "San Ebrulfo de OroËr",
-        "Beato Guillermo Howard",
-        "Beato Gerardo Cagnoli",
-        "Beato José Aparicio Sanz\n                Sant Benedicta Ion Kyong-nyon"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "5o día de la Octava de Navidad",
-      "biografia": "David de Gales (Caerfi, 500 - Tyddewi, 589) (en galés Dewi Sant), también conocido como David de Menevia, fue un obispo y abad galés del siglo VI. Es venerado como santo por las Iglesias Católica y Anglicana y fue declarado santo patrón de Gales.",
-      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Jesus_Chapel_St_David.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
     "2026-12-30": {
       "fecha": "2026-12-30",
       "fechaCorta": "30 de diciembre",
@@ -184,6 +167,35 @@
       "tiempoLiturgico": "Feria de tiempo de Navidad (4 ene.)",
       "biografia": "El Santuario Nacional de Santa Isabel Ana Seton​ (en inglés: National Shrine of St. Elizabeth Ann Seton)​​ \nes un sitio religioso de Estados Unidos y un centro educativo en Emmitsburg, Maryland,​ que rinde homenaje a la vida y la misión de Elizabeth Ann Seton (28 de agosto de 1774 - 4 de enero de 1821) , la primera ciudadana nativa de los Estados Unidos en ser canonizada por la Iglesia católica. Es a la vez una basílica menor y un santuario nacional.\nNacida de una familia anglicana prominente en la ciudad de Nueva York , Elizabeth Ann Bayley Seton se convirtió a la fe católica en la iglesia de San Pedro , de la calle Barclay en el bajo Manhattan , 14 de marzo de 1805. Por invitación del Rev. Louis William Dubourg. La Madre Seton llegó a Maryland en 1808 y abrió una escuela al lado de la capilla del Seminario de Santa María en Baltimore.\nUna casa de piedra y el cementerio se han incorporado a los terrenos de la capilla, que también incluye una basílica, un museo, la capilla mortuoria donde los restos de la Madre Seton una vez fueron sepultados y un centro de visitantes. El santuario es parte de la arquidiócesis de Baltimore y es un destino para muchos católicos que van en peregrinación religiosa.",
       "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Seton_shrine_basilica_Emmitsburg_MD1.jpg/960px-Seton_shrine_basilica_Emmitsburg_MD1.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "2027-01-05": {
+      "fecha": "2027-01-05",
+      "fechaCorta": "5 de enero",
+      "nombre": "Santa Ana Schäffer",
+      "otrosSantos": [
+        "San Juan Nepomuceno Neumann",
+        "San Deogracias de Cartago",
+        "San Convoión de Bretaña",
+        "Santa Sinclética de Alejandría",
+        "Beata Marcelina Darowska",
+        "Beato Pedro Bonilli",
+        "Santa Genoveva Torres Morales",
+        "San Carlos de",
+        "San Andrés Houben",
+        "Beato Robert Grau Bullich",
+        "Santa Emiliana de Roma",
+        "Beato Rogerio de Todi",
+        "San Gerlaco de Valkenburg",
+        "Beato Francisco Peltier",
+        "Beata María Repetto",
+        "Beato Diego José de Cádiz",
+        "San Eduardo III",
+        "San Simeón de Sisan"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "Feria de tiempo de Navidad (5 ene.)",
+      "biografia": "Santa Anna Schäffer (Mindelstetten, 18 de febrero de 1882-Mindelstetten, 5 de octubre de 1925) fue una mujer alemana que vivía en Mindelstetten en Baviera. Fue canonizada por el papa Benedicto XVI el 21 de octubre de 2012.",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Anna_Sch%C3%A4ffer.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   }
 }
