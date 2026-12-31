@@ -1,54 +1,25 @@
 {
-  "fecha": "2026-12-30",
-  "fechaCorta": "30 de diciembre",
-  "nombre": "Beato Juan María Boccardo",
+  "fecha": "2026-12-31",
+  "fechaCorta": "31 de diciembre",
+  "nombre": "Santa Catalina Labouré\n                santa Catalina Labouré",
   "otrosSantos": [
-    "San Felix I",
-    "San Anisio de Tesalónica",
-    "San Perpetuo de Tours",
-    "San Geremaro de Fly",
-    "San Egvino de Worcester",
-    "Beata Eugenia Ravasco",
-    "San Rainerio de Forcone",
-    "Beata Margarita Colonna",
-    "San Rogerio de Canne",
-    "San Lorenzo de Frazzanò",
-    "Beata  Colonna",
-    "San Fabio de Mauritania",
-    "San Hermetes de Bononia",
-    "San Jocundo de Aosta"
+    "San Juan Francisco Regis",
+    "Santa Donata de Roma",
+    "San Mario de Lausanne",
+    "Santa Columba de Sens",
+    "Beato Alano de Solminihac",
+    "San Zótico de Constantinopla",
+    "San Barbaciano de Ravena",
+    "Beata Josefina Nicoli",
+    "Santa Melania de Jerusalem",
+    "San Silvestre I"
   ],
   "patrono": null,
-  "tiempoLiturgico": "6o día de la Octava de Navidad",
-  "biografia": "Giovanni Maria Boccardo (Moncalieri, 20 de noviembre de 1848 - Pancalieri, 30 de diciembre de 1913), fue un presbítero italiano, fundador de la congregación de las Hijas Pobres de San Gaetano;​ en 1998 el Papa Juan Pablo II lo proclamó beato.​​",
-  "imagenUrl": null,
-  "actualizado": "2026-12-30T16:52:21.222Z",
+  "tiempoLiturgico": "7o día de la Octava de Navidad",
+  "biografia": "Santa Catalina Labouré (en francés: Catherine Labouré; Fain-lès-Moutiers, 2 de mayo de 1806 - París, 31 de diciembre de 1876) fue una hija de la caridad y una vidente, que sostuvo transmitir el pedido de la Virgen María de crear la Medalla Milagrosa, que hoy en día llevan millones de católicos y aún no católicos. Es una Santa de la Iglesia Católica.",
+  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Catherine_Labour%C3%A9.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "actualizado": "2026-12-31T10:00:20.459Z",
   "dias": {
-    "2026-12-30": {
-      "fecha": "2026-12-30",
-      "fechaCorta": "30 de diciembre",
-      "nombre": "Beato Juan María Boccardo",
-      "otrosSantos": [
-        "San Felix I",
-        "San Anisio de Tesalónica",
-        "San Perpetuo de Tours",
-        "San Geremaro de Fly",
-        "San Egvino de Worcester",
-        "Beata Eugenia Ravasco",
-        "San Rainerio de Forcone",
-        "Beata Margarita Colonna",
-        "San Rogerio de Canne",
-        "San Lorenzo de Frazzanò",
-        "Beata  Colonna",
-        "San Fabio de Mauritania",
-        "San Hermetes de Bononia",
-        "San Jocundo de Aosta"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "6o día de la Octava de Navidad",
-      "biografia": "Giovanni Maria Boccardo (Moncalieri, 20 de noviembre de 1848 - Pancalieri, 30 de diciembre de 1913), fue un presbítero italiano, fundador de la congregación de las Hijas Pobres de San Gaetano;​ en 1998 el Papa Juan Pablo II lo proclamó beato.​​",
-      "imagenUrl": null
-    },
     "2026-12-31": {
       "fecha": "2026-12-31",
       "fechaCorta": "31 de diciembre",
@@ -196,6 +167,29 @@
       "tiempoLiturgico": "Feria de tiempo de Navidad (5 ene.)",
       "biografia": "Santa Anna Schäffer (Mindelstetten, 18 de febrero de 1882-Mindelstetten, 5 de octubre de 1925) fue una mujer alemana que vivía en Mindelstetten en Baviera. Fue canonizada por el papa Benedicto XVI el 21 de octubre de 2012.",
       "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Anna_Sch%C3%A4ffer.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "2027-01-06": {
+      "fecha": "2027-01-06",
+      "fechaCorta": "6 de enero",
+      "nombre": "San Andrés Bessete",
+      "otrosSantos": [
+        "Santos Melchor, Gaspar y BaltasarLos Reyes Magos",
+        "San Pedro Tomas",
+        "San Félix de Nantes",
+        "Beato Macario de Würzburg",
+        "San Carlos de Sezze",
+        "Beata Rita Amada de Jesús",
+        "San Andrés Bessette",
+        "San Julián de Antinoe",
+        "San Raimundo de Peñafort",
+        "San Juan de Ribera",
+        "Santa Rafaela María del Sacre Cuore",
+        "San Andrés Corsini"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "Epifanía del Señor",
+      "biografia": "André Bessette (Mont-Saint-Grégoire, 9 de agosto de 1845 - Montreal, 6 de enero de 1937), conocido también como hermano Andrés, fue un religioso canadiense, perteneciente a la Congregación de Santa Cruz. Fue el creador del Oratorio de San José.\nFue declarado venerable en 1978 y fue beatificado por el papa Juan Pablo II en 1982.​ Fue canonizado en 2010 por el papa Benedicto XVI. Su fiesta se celebra el 6 de enero.​",
+      "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Saint_Andr%C3%A9_Bessette.jpg/960px-Saint_Andr%C3%A9_Bessette.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   }
 }
