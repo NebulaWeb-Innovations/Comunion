@@ -1,46 +1,32 @@
 {
-  "fecha": "2026-12-31",
-  "fechaCorta": "31 de diciembre",
-  "nombre": "Santa Catalina Labouré\n                santa Catalina Labouré",
+  "fecha": "2027-01-01",
+  "fechaCorta": "1 de enero",
+  "nombre": "San Vicente María Strambi",
   "otrosSantos": [
-    "San Juan Francisco Regis",
-    "Santa Donata de Roma",
-    "San Mario de Lausanne",
-    "Santa Columba de Sens",
-    "Beato Alano de Solminihac",
-    "San Zótico de Constantinopla",
-    "San Barbaciano de Ravena",
-    "Beata Josefina Nicoli",
-    "Santa Melania de Jerusalem",
-    "San Silvestre I"
+    "Beato Mariano Konopinski",
+    "San Eugendo del Jura",
+    "San Almaquio de Roma",
+    "San Fulgencio de Ruspe",
+    "Santa Zdislava de Gablonné",
+    "San Segismundo Gorazdowski",
+    "San Guillermo de Dijon",
+    "Beato Luis Grozde",
+    "San Frodoberto de Troyes",
+    "Beato Hugolino de Gualdo Cattaneo",
+    "Beato Valentín Paquay",
+    "San Justino de Chietti",
+    "San José María Tomasi",
+    "San Claro de Vienne",
+    "San Odilón de Cluny",
+    "San Basilio Magno",
+    "Beato Andrés Gómez Sáez"
   ],
   "patrono": null,
-  "tiempoLiturgico": "7o día de la Octava de Navidad",
-  "biografia": "Santa Catalina Labouré (en francés: Catherine Labouré; Fain-lès-Moutiers, 2 de mayo de 1806 - París, 31 de diciembre de 1876) fue una hija de la caridad y una vidente, que sostuvo transmitir el pedido de la Virgen María de crear la Medalla Milagrosa, que hoy en día llevan millones de católicos y aún no católicos. Es una Santa de la Iglesia Católica.",
-  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Catherine_Labour%C3%A9.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "actualizado": "2026-12-31T17:01:43.147Z",
+  "tiempoLiturgico": "Santa María, Madre de Dios",
+  "biografia": "San Vicente María Strambi fue un sacerdote y religioso, uno de los primeros miembros de la Congregación de los Pasionistas en ocupar una sede obispal.\nSu nombre era Vicente Dominic Salvatore Strambi. Nació en Civitavecchia, Italia, el 1 de enero de 1745; y murió en Roma, el 1 de enero de 1824. Fue canonizado por el papa Pío XII en 1950.",
+  "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Strambi.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "actualizado": "2027-01-01T10:31:30.740Z",
   "dias": {
-    "2026-12-31": {
-      "fecha": "2026-12-31",
-      "fechaCorta": "31 de diciembre",
-      "nombre": "Santa Catalina Labouré\n                santa Catalina Labouré",
-      "otrosSantos": [
-        "San Juan Francisco Regis",
-        "Santa Donata de Roma",
-        "San Mario de Lausanne",
-        "Santa Columba de Sens",
-        "Beato Alano de Solminihac",
-        "San Zótico de Constantinopla",
-        "San Barbaciano de Ravena",
-        "Beata Josefina Nicoli",
-        "Santa Melania de Jerusalem",
-        "San Silvestre I"
-      ],
-      "patrono": null,
-      "tiempoLiturgico": "7o día de la Octava de Navidad",
-      "biografia": "Santa Catalina Labouré (en francés: Catherine Labouré; Fain-lès-Moutiers, 2 de mayo de 1806 - París, 31 de diciembre de 1876) fue una hija de la caridad y una vidente, que sostuvo transmitir el pedido de la Virgen María de crear la Medalla Milagrosa, que hoy en día llevan millones de católicos y aún no católicos. Es una Santa de la Iglesia Católica.",
-      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Catherine_Labour%C3%A9.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
     "2027-01-01": {
       "fecha": "2027-01-01",
       "fechaCorta": "1 de enero",
@@ -190,6 +176,31 @@
       "tiempoLiturgico": "Epifanía del Señor",
       "biografia": "André Bessette (Mont-Saint-Grégoire, 9 de agosto de 1845 - Montreal, 6 de enero de 1937), conocido también como hermano Andrés, fue un religioso canadiense, perteneciente a la Congregación de Santa Cruz. Fue el creador del Oratorio de San José.\nFue declarado venerable en 1978 y fue beatificado por el papa Juan Pablo II en 1982.​ Fue canonizado en 2010 por el papa Benedicto XVI. Su fiesta se celebra el 6 de enero.​",
       "imagenUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Saint_Andr%C3%A9_Bessette.jpg/960px-Saint_Andr%C3%A9_Bessette.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "2027-01-07": {
+      "fecha": "2027-01-07",
+      "fechaCorta": "7 de enero",
+      "nombre": "San Raimundo de Peñafort",
+      "otrosSantos": [
+        "San Valentín de Retia",
+        "San Crispíno de Pavia",
+        "San Tilón de Solignac",
+        "San Ciro de Constantinopla",
+        "San Polieucto de Melitene",
+        "San Luciano de Antioquía",
+        "Beata María Teresa Haze",
+        "San Valentiniano de Chur",
+        "Beato Mateo Guimerá",
+        "San Alderico de Le Mans",
+        "San Canuto Lavard",
+        "Beato Ambrosio Fernández",
+        "Beata Lindalva Justo de Oliveira",
+        "San José Tuân"
+      ],
+      "patrono": null,
+      "tiempoLiturgico": "1er día después de la Epifanía del Señor",
+      "biografia": "Raimundo de Peñafort O.P (Peñafort, c. 1175-Barcelona, 6 de enero de 1275) fue un clérigo dominico, escritor y jurista católico, santo de la Iglesia católica.​ \nEs conocido por elaborar la compilación de las Decretales del papa Gregorio IX (Corpus iuris canonici), una colección de leyes canónicas que se mantuvo como una parte importante del derecho eclesiástico hasta que el Código de Derecho Canónico de 1917 los derogó, y por la introducción de la Inquisición dentro del Reino de Aragón. Su vida fue referente de santidad para la Iglesia católica, quien lo canonizó en 1542. Su memoria litúrgica se celebra el 7 de enero y se considera el santo patrón de los juristas, abogados y, en especial, de los canonistas como él.​\nEscribió uno de los primeros manuales para los inquisidores, el Directorium inquisitoriale (1242).​",
+      "imagenUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Raymon_de_Pe%C3%B1aforte.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   }
 }
